@@ -54,7 +54,7 @@ export function useStats(): Stats {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/stats')
+    fetch(`/api/stats?v=${CHECKED.asOf}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (cancelled || !data || typeof data.tiktok !== 'number') return
