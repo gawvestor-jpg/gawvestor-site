@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { BrandForm } from '../components/BrandForm'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SOCIAL_LINKS, FOOTER } from '../config/content'
-import { PRESS, TOP_VIDEOS } from '../config/mediakit'
-import { ChartIcon, DiscordIcon, SproutIcon, ArrowUpRightIcon, PlayIcon, SOCIAL_ICONS } from '../components/ui/icons'
+import { PRESS } from '../config/mediakit'
+import { ChartIcon, DiscordIcon, SproutIcon, ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
-import { useStats, compact, INSTAGRAM_ACTIVE } from '../hooks/useStats'
+import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 
 const LINKS = [
   {
@@ -69,7 +69,7 @@ export function Home() {
             Stocks, tech &amp; personal finance
           </p>
           <p className="mt-2 text-[12.5px] text-[#95a8c2] lg:text-[13px]">
-            Join <span className="font-semibold text-white">{compact(stats.tiktok)}</span> people learning to invest on TikTok
+            Join <span className="font-semibold text-white">{floorK(stats.total)}</span> people learning to invest with me
           </p>
           <p className="mt-6 hidden max-w-[330px] text-[14.5px] leading-relaxed text-[#c9d4e6] lg:block">
             Hey, I'm Brandon. I spent a year working in the chip industry, and now I break down stocks, tech and
@@ -143,13 +143,10 @@ export function Home() {
               )
             })}
           </div>
-          <p className="mt-3 text-center text-[10.5px] text-[#95a8c2]">
-            Some links earn me a commission at no cost to you.
-          </p>
           <a
             href="/sie/"
             data-track="sie"
-            className="group mt-5 flex min-h-12 items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.03] px-4 py-2.5 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            className="group mt-4 flex min-h-12 items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.03] px-4 py-2.5 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#a6c7fc]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -194,40 +191,6 @@ export function Home() {
           </a>
         </section>
 
-        <section className="mt-9" aria-labelledby="popular-heading">
-          <div className="flex items-baseline justify-between">
-            <h2 id="popular-heading" className="text-[11px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
-              Most watched
-            </h2>
-            <a
-              href="https://www.tiktok.com/@gawvestor"
-              data-track="videos-all"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11.5px] font-semibold text-[#c9d4e6] hover:text-white"
-            >
-              See all ↗
-            </a>
-          </div>
-          <div className="mt-3 grid gap-2">
-            {TOP_VIDEOS.slice(0, 3).map((v, i) => (
-              <a
-                key={v.href}
-                href={v.href}
-                data-track={`video-${i + 1}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-w-0 items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <PlayIcon className="h-3 w-3" />
-                </span>
-                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{v.title}</span>
-                <span className="shrink-0 text-[12px] font-semibold text-[#95a8c2]">{v.views}</span>
-              </a>
-            ))}
-          </div>
-        </section>
 
         <section className="mt-8 border-t border-white/10 pt-7" aria-labelledby="work-heading">
           <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">For brands &amp; creators</p>
