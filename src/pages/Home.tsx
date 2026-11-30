@@ -5,7 +5,7 @@ import { SOCIAL_LINKS, FOOTER } from '../config/content'
 import { PRESS, TOP_VIDEOS } from '../config/mediakit'
 import { ChartIcon, DiscordIcon, SproutIcon, ArrowUpRightIcon, PlayIcon, SOCIAL_ICONS } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
-import { useStats, floorK } from '../hooks/useStats'
+import { useStats, compact, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 
 const LINKS = [
   {
@@ -69,7 +69,7 @@ export function Home() {
             Stocks, tech &amp; personal finance
           </p>
           <p className="mt-2 text-[12.5px] text-[#95a8c2] lg:text-[13px]">
-            Join <span className="font-semibold text-white">{floorK(stats.tiktok)}</span> people learning to invest on TikTok
+            Join <span className="font-semibold text-white">{compact(stats.tiktok)}</span> people learning to invest on TikTok
           </p>
           <p className="mt-6 hidden max-w-[330px] text-[14.5px] leading-relaxed text-[#c9d4e6] lg:block">
             Hey, I'm Brandon. I spent a year working in the chip industry, and now I break down stocks, tech and
@@ -77,7 +77,7 @@ export function Home() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
-            {SOCIAL_LINKS.map((link) => {
+            {SOCIAL_LINKS.filter((link) => INSTAGRAM_ACTIVE || link.label !== 'Instagram').map((link) => {
               const Icon = SOCIAL_ICONS[link.label]
               return (
                 <a

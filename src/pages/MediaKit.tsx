@@ -11,7 +11,7 @@ import {
 } from '../config/mediakit'
 import { SOCIAL_ICONS, ArrowUpRightIcon, PlayIcon } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
-import { useStats, floorK, compact } from '../hooks/useStats'
+import { useStats, floorK, compact, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 
 const eyebrow = 'text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]'
 const h2 = 'mt-1.5 text-[22px] font-bold tracking-[-0.6px] text-white'
@@ -88,8 +88,8 @@ export function MediaKit() {
             ))}
           </div>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {PLATFORMS.map((p) => {
+          <div className={`mt-3 grid gap-3 ${INSTAGRAM_ACTIVE ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+            {PLATFORMS.filter((p) => INSTAGRAM_ACTIVE || p.key !== 'instagram').map((p) => {
               const Icon = SOCIAL_ICONS[p.label]
               return (
                 <a

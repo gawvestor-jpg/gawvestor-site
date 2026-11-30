@@ -16,9 +16,17 @@
 //   Optional  STATS_KV  KV namespace binding: lets the function store rotated
 //             TikTok/Instagram tokens so you never have to re-paste them.
 
-// Hand-set floor. TikTok/IG aren't wired to their APIs yet, so bump these when
-// the real numbers grow. A stored last-good value never drags a number below this.
-const FALLBACK = { tiktok: 26000, tiktokLikes: 218000, instagram: 1539, youtube: 324, asOf: '2026-11-23' }
+import CHECKED from '../../src/config/stats.json'
+
+// Numbers checked against the live profiles (src/config/stats.json, kept current
+// by the daily website check). A platform with no live API uses these as-is.
+const FALLBACK = {
+  tiktok: CHECKED.tiktok,
+  tiktokLikes: CHECKED.tiktokLikes,
+  instagram: CHECKED.instagram,
+  youtube: CHECKED.youtube,
+  asOf: CHECKED.asOf,
+}
 
 const FRESH_SECONDS = 6 * 60 * 60
 const LAST_GOOD_SECONDS = 30 * 24 * 60 * 60
@@ -121,15 +129,15 @@ export async function onRequestGet(context) {
   const { env } = context
   const cache = caches.default
   const origin = new URL(context.request.url).origin
-  const freshKey = new Request(`${origin}/__stats/fresh-v2`)
-  const lastGoodKey = new Request(`${origin}/__stats/last-good`)
+  const freshKey = new Request(`${origin}/__stats/fresh-${FALLBACK.asOf}`)
+  const lastGoodKey = new Request(`${origin}/__stats/last-good-v3`)
 
   const fresh = await cache.match(freshKey)
   if (fresh) return json(await fresh.json(), 600)
 
   let lastGood = {}
   try {
-    const fromKv = await kvGet(env, 'last_good')
+    const fromKv = await kvGet(env, 'last_good_v3')
     if (fromKv) lastGood = JSON.parse(fromKv)
     else {
       const hit = await cache.match(lastGoodKey)
@@ -147,15 +155,19 @@ export async function onRequestGet(context) {
     else notes.push(String(r.reason?.message || r.reason))
   }
 
-  const merged = { ...FALLBACK, ...lastGood }
-  // Old last-good snapshots can hold a stale hand-set number; keep the higher one.
-  for (const [k, v] of Object.entries(FALLBACK)) {
-    if (typeof v === 'number' && !(merged[k] >= v)) merged[k] = v
+  // Checked numbers are the base; a live API value replaces its platform's.
+  // A last-good live value is used only for a platform the checked file
+  // doesn't cover better (same platform, newer read), so a stale cache can't
+  // show more (or fewer) followers than the profile really has.
+  const merged = { ...FALLBACK }
+  for (const k of ['youtube']) {
+    if (typeof lastGood[k] === 'number' && lastGood.asOf > FALLBACK.asOf) merged[k] = lastGood[k]
   }
   for (const [k, v] of Object.entries(live)) {
     if (typeof v === 'number' && v > 0) merged[k] = v
   }
-  merged.total = merged.tiktok + merged.instagram + merged.youtube
+  merged.instagramActive = CHECKED.instagramActive
+  merged.total = merged.tiktok + (CHECKED.instagramActive ? merged.instagram : 0) + merged.youtube
   merged.live = Object.keys(live).filter((k) => k !== 'tiktokLikes')
   if (merged.live.length) merged.asOf = new Date().toISOString().slice(0, 10)
   merged.notes = notes
@@ -166,7 +178,7 @@ export async function onRequestGet(context) {
   ]
   if (merged.live.length) {
     writes.push(cache.put(lastGoodKey, new Response(body, { headers: { 'cache-control': `max-age=${LAST_GOOD_SECONDS}` } })))
-    writes.push(kvPut(env, 'last_good', body))
+    writes.push(kvPut(env, 'last_good_v3', body))
   }
   context.waitUntil(Promise.all(writes))
 

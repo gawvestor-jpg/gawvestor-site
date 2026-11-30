@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CHECKED from '../config/stats.json'
 
 export type Stats = {
   tiktok: number
@@ -9,18 +10,21 @@ export type Stats = {
   asOf: string
 }
 
-// Shown instantly and used if /api/stats can't be reached. Keep in sync with
-// FALLBACK in functions/api/stats.js.
+// Shown instantly and used if /api/stats can't be reached. Same source as the
+// stats function: src/config/stats.json.
 export const STATIC_STATS: Stats = {
-  tiktok: 26000,
-  tiktokLikes: 218000,
-  instagram: 1539,
-  youtube: 324,
-  total: 26000 + 1539 + 324,
-  asOf: '2026-11-23',
+  tiktok: CHECKED.tiktok,
+  tiktokLikes: CHECKED.tiktokLikes,
+  instagram: CHECKED.instagram,
+  youtube: CHECKED.youtube,
+  total: CHECKED.tiktok + (CHECKED.instagramActive ? CHECKED.instagram : 0) + CHECKED.youtube,
+  asOf: CHECKED.asOf,
 }
 
-const SESSION_KEY = 'gw-stats-v2'
+/** False while the Instagram account is suspended, so the site doesn't send people to a dead profile. */
+export const INSTAGRAM_ACTIVE: boolean = CHECKED.instagramActive
+
+const SESSION_KEY = `gw-stats-${CHECKED.asOf}`
 
 /** Always rounds DOWN so a public number is never higher than the real one. 24,960 -> "24K+". */
 export function floorK(n: number): string {
@@ -54,13 +58,13 @@ export function useStats(): Stats {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (cancelled || !data || typeof data.tiktok !== 'number') return
-        const tiktok = Math.max(data.tiktok, STATIC_STATS.tiktok)
+        const tiktok = data.tiktok
         const next: Stats = {
           tiktok,
           tiktokLikes: data.tiktokLikes ?? STATIC_STATS.tiktokLikes,
           instagram: data.instagram ?? STATIC_STATS.instagram,
           youtube: data.youtube ?? STATIC_STATS.youtube,
-          total: tiktok + (data.instagram ?? STATIC_STATS.instagram) + (data.youtube ?? STATIC_STATS.youtube),
+          total: tiktok + (CHECKED.instagramActive ? (data.instagram ?? STATIC_STATS.instagram) : 0) + (data.youtube ?? STATIC_STATS.youtube),
           asOf: data.asOf ?? STATIC_STATS.asOf,
         }
         setStats(next)
