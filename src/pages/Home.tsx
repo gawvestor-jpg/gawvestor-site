@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { EmailSignup } from '../components/EmailSignup'
+import mostWatchedThumb from '../assets/most-watched.jpg'
 import { BrandForm } from '../components/BrandForm'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SOCIAL_LINKS, FOOTER } from '../config/content'
-import { PRESS } from '../config/mediakit'
+import { PRESS, TOP_VIDEOS } from '../config/mediakit'
+import CHECKED from '../config/stats.json'
 import { ChartIcon, SproutIcon, ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
 import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
@@ -10,7 +13,7 @@ import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 const LINKS = [
   {
     title: 'Open a brokerage account',
-    subtitle: 'Compare the top apps side by side',
+    subtitle: 'Compare $0-commission apps and their current sign-up offers',
     href: 'https://secure.money.com/pr/q43d3ae1ac80?s1=site-brokerage',
     track: 'brokerage',
     variant: 'light',
@@ -18,7 +21,7 @@ const LINKS = [
   },
   {
     title: 'Open an IRA',
-    subtitle: 'Tax perks that help your money grow',
+    subtitle: 'Compare IRAs with $0 to start, plus current transfer bonuses',
     href: 'https://secure.money.com/pr/j9e3f8df762c?s1=site-ira',
     track: 'ira',
     variant: 'dark',
@@ -39,6 +42,11 @@ const BADGE_STYLES = {
   violet: 'bg-[#5865f2] text-white',
   dark: 'bg-[#2f6b4f] text-[#d6f5e3]',
 } as const
+
+const VIDEO_VIEWS = Object.values(CHECKED.videoViews as Record<string, number>)
+const BIG_VIDEOS = VIDEO_VIEWS.filter((v) => v >= 500_000).length
+const TOP = TOP_VIDEOS[0]
+const LINKEDIN = 'https://www.linkedin.com/in/brandongaw'
 
 export function Home() {
   usePageMeta()
@@ -87,10 +95,21 @@ export function Home() {
             })}
           </div>
 
+          <a
+            href="#about"
+            data-track="about-link"
+            className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+          >
+            About Brandon <span aria-hidden="true">↓</span>
+          </a>
         </header>
 
         <div className="min-w-0">
-        <section className="mt-9 lg:mt-0" aria-labelledby="links-heading">
+        <div className="mt-8 lg:mt-0">
+          <EmailSignup />
+        </div>
+
+        <section className="mt-9" aria-labelledby="links-heading">
           <h2 id="links-heading" className="text-[20px] font-bold tracking-[-0.5px] text-white">
             Start investing in minutes<span className="text-[#a6c7fc]">.</span>
           </h2>
@@ -174,7 +193,7 @@ export function Home() {
               “{PRESS.quote}”
             </span>
             <span className="mt-2.5 block text-[12.5px] leading-snug text-[#c9d4e6]">
-              What I told Reuters about investing through the midterms.
+              That's Warren Buffett's rule, and it's what I told Reuters about investing through the midterms.
             </span>
             <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white transition-colors group-hover:bg-white/15">
               Read the story
@@ -183,6 +202,94 @@ export function Home() {
           </a>
         </section>
 
+
+        <section className="mt-4" aria-labelledby="top-video-heading">
+          <a
+            href={TOP.href}
+            data-track="most-watched"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-stretch gap-4 overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.04] p-3 pr-4 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+          >
+            <span className="relative block w-[96px] shrink-0 overflow-hidden rounded-[14px] sm:w-[112px]">
+              <img
+                src={mostWatchedThumb}
+                alt="Brandon talking to camera in his most watched video"
+                width={320}
+                height={336}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-4 w-4"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </span>
+            </span>
+            <span className="flex min-w-0 flex-col justify-center py-1">
+              <span id="top-video-heading" className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
+                Most watched
+              </span>
+              <span className="mt-1.5 block text-[15px] font-semibold leading-snug tracking-[-0.3px] text-white sm:text-[16px]">
+                “August is going to be one of the most important months for these three stocks all year.”
+              </span>
+              <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#c9d4e6]">
+                <span className="font-semibold text-white">{TOP.views} views</span> on TikTok
+                <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </span>
+          </a>
+        </section>
+
+        <section id="about" className="mt-9 scroll-mt-6" aria-labelledby="about-heading">
+          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">About Brandon</p>
+          <h2 id="about-heading" className="mt-2 text-[21px] font-bold leading-tight tracking-[-0.5px]">
+            Engineer by training. Investor because I love it<span className="text-[#a6c7fc]">.</span>
+          </h2>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-[#c9d4e6]">
+            I'm Brandon Gaw. I study Industrial Engineering at Oregon State and graduate in March 2027. I spent a
+            year working in the semiconductor industry, so when I talk about chips, I've seen how they get made. I
+            started Gawvestor to explain stocks, tech and money the way I wish someone explained them to me, and
+            I've grown it to {floorK(stats.total)} followers.
+          </p>
+          <ul className="mt-4 grid grid-cols-2 gap-2.5">
+            {[
+              { k: "Oregon State '27", v: 'Industrial Engineering' },
+              { k: '1 year', v: 'in the semiconductor industry' },
+              { k: 'SIE passed', v: 'Securities Industry Essentials' },
+              { k: 'Reuters', v: `Quoted, ${PRESS.date}` },
+              { k: floorK(stats.total), v: 'followers across platforms' },
+              { k: BIG_VIDEOS > 1 ? `${BIG_VIDEOS} videos` : '500K+', v: BIG_VIDEOS > 1 ? 'over 500K views each' : 'views on my top video' },
+            ].map((f) => (
+              <li key={f.k} className="rounded-[14px] border border-white/10 bg-white/[0.04] px-3.5 py-3">
+                <span className="block text-[15px] font-bold tracking-[-0.3px] text-white">{f.k}</span>
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-[#95a8c2]">{f.v}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <a
+              href={LINKEDIN}
+              data-track="linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0a66c2] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#0b75de] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+              </svg>
+              Connect on LinkedIn
+            </a>
+            <a
+              href="/mediakit"
+              data-track="about-mediakit"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            >
+              Media kit
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </section>
 
         <section className="mt-8 border-t border-white/10 pt-7" aria-labelledby="work-heading">
           <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">For brands &amp; creators</p>
