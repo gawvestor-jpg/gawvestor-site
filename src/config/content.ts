@@ -73,7 +73,7 @@ export const FOOTER = {
   email: 'hello@gawvestor.com',
   copyrightName: 'Gawvestor',
   disclaimerNote:
-    "Content on this site is for educational and entertainment purposes only and isn't financial advice. Some links on this page are affiliate links that earn me a commission at no extra cost to you. The Discord is a paid community run by an independent partner.",
+    "Content on this site is for educational and entertainment purposes only and isn't financial advice. Some links on this page are affiliate links that earn me a commission at no extra cost to you.",
   links: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms', href: '/terms' },
@@ -105,7 +105,7 @@ export const LEGAL = {
     },
     {
       heading: 'Analytics',
-      body: 'We use Cloudflare Web Analytics, which counts page visits without cookies or cross-site tracking. We also keep an anonymous tally of which links on this site get tapped (for example, how many times the Discord card was opened). These counts are not tied to you, your IP address, or any identifier.',
+      body: 'We use Cloudflare Web Analytics, which counts page visits without cookies or cross-site tracking. We also keep an anonymous tally of which links on this site get tapped (for example, how many times a link card was opened). These counts are not tied to you, your IP address, or any identifier.',
     },
     {
       heading: 'How we use your information',

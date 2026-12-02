@@ -3,7 +3,7 @@ import { BrandForm } from '../components/BrandForm'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SOCIAL_LINKS, FOOTER } from '../config/content'
 import { PRESS } from '../config/mediakit'
-import { ChartIcon, DiscordIcon, SproutIcon, ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
+import { ChartIcon, SproutIcon, ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
 import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 
@@ -23,14 +23,6 @@ const LINKS = [
     track: 'ira',
     variant: 'dark',
     Icon: SproutIcon,
-  },
-  {
-    title: 'Join me on Discord',
-    subtitle: 'Daily stock talk + community',
-    href: 'https://discord.gg/dHwmR6Ktw2',
-    track: 'discord',
-    variant: 'violet',
-    Icon: DiscordIcon,
   },
 ] as const
 
