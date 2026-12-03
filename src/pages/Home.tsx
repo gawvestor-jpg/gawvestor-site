@@ -95,13 +95,22 @@ export function Home() {
             })}
           </div>
 
-          <a
-            href="#about"
-            data-track="about-link"
-            className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
-          >
-            About Brandon <span aria-hidden="true">↓</span>
-          </a>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+            <a
+              href="/newsletter"
+              data-track="newsletter-header"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            >
+              Newsletter <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#about"
+              data-track="about-link"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            >
+              About Brandon <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </header>
 
         <div className="min-w-0">
