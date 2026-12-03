@@ -1,16 +1,23 @@
 import { useState, type FormEvent } from 'react'
+import { FREEBIES, type Freebie } from '../config/freebies'
 
 // Kit (kit.com) landing page "AI Chip Map". Posting here adds the subscriber to
-// Kit, which emails them the map (double opt-in, then it opens the PDF).
+// Kit (double opt-in welcome email), tagged with the guide they asked for.
 // Public form id, not a secret. Hosted version: https://gawvestor.kit.com/2e0d95451f
 const KIT_FORM_ID = '10272700'
 const KIT_ENDPOINT = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
-export function EmailSignup() {
+type Props = {
+  /** One guide (its own page). Left out: the homepage box, which offers every guide. */
+  freebie?: Freebie
+}
+
+export function EmailSignup({ freebie }: Props) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
+  const unlocked = freebie ? [freebie] : FREEBIES
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -19,7 +26,7 @@ export function EmailSignup() {
       const res = await fetch(KIT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email_address: email.trim() }),
+        body: JSON.stringify({ email_address: email.trim(), tags: unlocked.map((f) => f.tagId) }),
       })
       if (!res.ok) throw new Error(String(res.status))
       setStatus('done')
@@ -41,25 +48,58 @@ export function EmailSignup() {
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#3396F1] text-white"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[22px] w-[22px]">
-            <rect x="7" y="7" width="10" height="10" rx="1.5" />
-            <path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3" />
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" />
           </svg>
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">Free guide</p>
-          <h2 id="map-heading" className="mt-1 text-[18px] font-bold leading-tight tracking-[-0.4px] text-white sm:text-[20px]">
-            Get my free AI Chip Supply Chain Map + a 2-minute weekly email
-          </h2>
-          <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">
-            One page on who designs, builds and powers AI chips, from someone who spent a year in the chip industry.
+          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
+            {freebie ? 'Free cheat sheet' : 'Free guides'}
           </p>
+          <h2 id="map-heading" className="mt-1 text-[18px] font-bold leading-tight tracking-[-0.4px] text-white sm:text-[20px]">
+            {freebie
+              ? `Get the free ${freebie.short} + my 2-minute weekly email`
+              : 'Get my free guides + a 2-minute weekly email'}
+          </h2>
+          {freebie ? (
+            <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">Download it right after you sign up.</p>
+          ) : (
+            <ul className="mt-2 space-y-1 text-[12.5px] leading-snug text-[#c9d4e6]">
+              {FREEBIES.map((f) => (
+                <li key={f.slug} className="flex gap-2">
+                  <span aria-hidden="true" className="text-[#a6c7fc]">✓</span>
+                  {f.short}
+                </li>
+              ))}
+              <li className="flex gap-2">
+                <span aria-hidden="true" className="text-[#a6c7fc]">✓</span>
+                What I'm watching, every Sunday, in 2 minutes
+              </li>
+            </ul>
+          )}
         </div>
       </div>
 
       {status === 'done' ? (
-        <p role="status" className="mt-4 rounded-[12px] bg-white/[0.08] px-4 py-3 text-[13.5px] font-semibold text-white">
-          You're in. Check your inbox and tap "Open my map" to get it.
-        </p>
+        <div role="status" className="mt-4 rounded-[12px] bg-white/[0.08] px-4 py-3">
+          <p className="text-[13.5px] font-semibold text-white">You're in. Here {unlocked.length > 1 ? 'they are' : 'it is'}:</p>
+          <div className="mt-2.5 flex flex-col gap-2">
+            {unlocked.map((f) => (
+              <a
+                key={f.slug}
+                href={f.pdf}
+                target="_blank"
+                rel="noopener"
+                data-track={`download-${f.slug}`}
+                className="flex min-h-11 items-center justify-between rounded-[10px] bg-[#3396F1] px-4 text-[13.5px] font-bold text-white hover:bg-[#4aa3f5]"
+              >
+                {f.short}
+                <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">Check your inbox too and tap the button to confirm, so the weekly email reaches you.</p>
+        </div>
       ) : (
         <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
           <label htmlFor="map-email" className="sr-only">
@@ -78,11 +118,11 @@ export function EmailSignup() {
           />
           <button
             type="submit"
-            data-track="email-signup"
+            data-track={freebie ? `signup-${freebie.slug}` : 'email-signup'}
             disabled={status === 'sending'}
             className="min-h-12 shrink-0 rounded-[12px] bg-[#3396F1] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#4aa3f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] disabled:opacity-60"
           >
-            {status === 'sending' ? 'Sending…' : 'Send me the map'}
+            {status === 'sending' ? 'Sending…' : freebie ? 'Send it to me' : 'Get the free guides'}
           </button>
         </form>
       )}

@@ -6,6 +6,7 @@ import { Terms } from './pages/Terms'
 import { Disclaimer } from './pages/Disclaimer'
 import { NotFound } from './pages/NotFound'
 import { MediaKit } from './pages/MediaKit'
+import { Freebie } from './pages/Freebie'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/disclaimer" element={<Disclaimer />} />
         <Route path="/mediakit" element={<MediaKit />} />
         <Route path="/media-kit" element={<MediaKit />} />
+        <Route path="/free/:slug" element={<Freebie />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
