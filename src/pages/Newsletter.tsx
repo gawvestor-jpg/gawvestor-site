@@ -68,7 +68,7 @@ export function Newsletter() {
                 alt="Sample issue: Chips just did something they haven't done since 2008, with a chart of the chip index"
                 width={880}
                 height={2130}
-                className="block h-[520px] w-full object-cover object-top sm:h-[600px]"
+                className="block h-[800px] w-full object-cover object-top lg:h-[720px]"
               />
               <span className="absolute inset-x-0 bottom-0 flex h-32 items-end justify-center bg-gradient-to-t from-[#0c1424] to-transparent pb-5">
                 <span className="rounded-full bg-[#3396F1] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-lg transition-colors group-hover:bg-[#4aa3f5]">
