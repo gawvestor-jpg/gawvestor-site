@@ -16,6 +16,7 @@ type Props = {
 
 export function EmailSignup({ freebie }: Props) {
   const [email, setEmail] = useState('')
+  const [firstName, setFirstName] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const unlocked = freebie ? [freebie] : FREEBIES
 
@@ -26,11 +27,16 @@ export function EmailSignup({ freebie }: Props) {
       const res = await fetch(KIT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email_address: email.trim(), tags: unlocked.map((f) => f.tagId) }),
+        body: JSON.stringify({
+          email_address: email.trim(),
+          first_name: firstName.trim() || undefined,
+          tags: unlocked.map((f) => f.tagId),
+        }),
       })
       if (!res.ok) throw new Error(String(res.status))
       setStatus('done')
       setEmail('')
+      setFirstName('')
     } catch {
       setStatus('error')
     }
@@ -101,7 +107,19 @@ export function EmailSignup({ freebie }: Props) {
           <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">Check your inbox too and tap the button to confirm, so the weekly email reaches you.</p>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <label htmlFor="map-name" className="sr-only">
+            First name (optional)
+          </label>
+          <input
+            id="map-name"
+            type="text"
+            autoComplete="given-name"
+            placeholder="First name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            className="min-h-12 min-w-0 rounded-[12px] border border-white/15 bg-[#0c1424]/70 px-4 text-[16px] text-white placeholder:text-[#7d90ab] focus:border-[#a6c7fc] focus:outline-none focus:ring-2 focus:ring-[#a6c7fc]/40 sm:w-[34%]"
+          />
           <label htmlFor="map-email" className="sr-only">
             Email address
           </label>
