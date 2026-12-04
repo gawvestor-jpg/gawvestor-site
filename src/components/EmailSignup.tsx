@@ -63,21 +63,23 @@ export function EmailSignup({ freebie, newsletter }: Props) {
           </svg>
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
-            {freebie ? 'Free cheat sheet' : newsletter ? 'Every Sunday' : 'Free guides'}
-          </p>
+          {!newsletter && (
+            <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
+              {freebie ? 'Free cheat sheet' : 'Free guides'}
+            </p>
+          )}
           <h2 id="map-heading" className="mt-1 text-[18px] font-bold leading-tight tracking-[-0.4px] text-white sm:text-[20px]">
             {freebie
               ? `Get the free ${freebie.short} + my 2-minute weekly email`
               : newsletter
-                ? "Get What I'm watching this week, free"
+                ? 'Get the weekly email'
                 : 'Get my free guides + a 2-minute weekly email'}
           </h2>
           {freebie ? (
             <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">Download it right after you sign up.</p>
           ) : newsletter ? (
             <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">
-              Plus all 4 free guides, right after you sign up.
+              Get my free guides as soon as you sign up.
             </p>
           ) : (
             <ul className="mt-2 space-y-1 text-[12.5px] leading-snug text-[#c9d4e6]">
@@ -169,7 +171,7 @@ export function EmailSignup({ freebie, newsletter }: Props) {
           <>
             {' '}
             <a href="/newsletter" data-track="newsletter-link" className="font-semibold text-[#a6c7fc] underline-offset-2 hover:underline">
-              See a sample issue →
+              Weekly email →
             </a>
           </>
         )}

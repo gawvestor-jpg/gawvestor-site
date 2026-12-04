@@ -101,7 +101,7 @@ export function Home() {
               data-track="newsletter-header"
               className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
             >
-              Newsletter <span aria-hidden="true">→</span>
+              Weekly email <span aria-hidden="true">→</span>
             </a>
             <a
               href="#about"
