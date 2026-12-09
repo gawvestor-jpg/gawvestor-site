@@ -54,7 +54,7 @@ export const TOP_VIDEOS = [
   { title: 'Top 3 credit cards', views: viewsLabel(views['7669807839304633614']), category: 'Personal finance', href: 'https://www.tiktok.com/@gawvestor/video/7669807839304633614' },
 ] as const
 
-export const PARTNERS = ['Coinbase Wallet', 'Money.com', 'Blossom', 'Freeport Markets'] as const
+export const PARTNERS = ['Coinbase', 'SoFi', 'Vanguard', 'Blossom', 'Freeport Markets'] as const
 
 export const OFFERINGS = [
   { title: 'Integrated TikTok / Reel', body: 'Your product folded into a normal Gawvestor video, so it reads like content, not an ad.' },
