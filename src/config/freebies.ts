@@ -63,6 +63,19 @@ export const FREEBIES: Freebie[] = [
     pdf: '/free/chip-etfs-cheat-sheet.pdf',
     tagId: 26787066,
   },
+  {
+    slug: '2027-buy-list',
+    title: 'My 2027 buy list',
+    short: '2027 buy list',
+    blurb: 'A one page worksheet to make your buy list now, while you are calm, so you are not guessing when the market turns red.',
+    inside: [
+      'The 3 mistakes to avoid going into 2027',
+      'A fill in buy list for your own research',
+      'How to check what your fund really holds',
+    ],
+    pdf: '/free/2027-buy-list.pdf',
+    tagId: 27547124,
+  },
 ]
 
 export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)
