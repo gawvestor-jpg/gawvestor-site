@@ -76,6 +76,19 @@ export const FREEBIES: Freebie[] = [
     pdf: '/free/2027-buy-list.pdf',
     tagId: 27547124,
   },
+  {
+    slug: 'index',
+    title: "What's actually inside your index fund",
+    short: 'Index fund breakdown',
+    blurb: 'What QQQ and S&P 500 funds really hold, and what happens to your fund when a giant like Anthropic gets added.',
+    inside: [
+      'The top holdings in QQQ and SPY, with dates',
+      'Why index funds are forced to buy a new giant',
+      'A 2 minute way to check your own fund',
+    ],
+    pdf: '/free/index.pdf',
+    tagId: 27547913,
+  },
 ]
 
 export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)
