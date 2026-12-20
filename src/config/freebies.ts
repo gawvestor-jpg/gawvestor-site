@@ -77,7 +77,7 @@ export const FREEBIES: Freebie[] = [
     tagId: 27547124,
   },
   {
-    slug: 'index',
+    slug: 'index-fund',
     title: "What's actually inside your index fund",
     short: 'Index fund breakdown',
     blurb: 'What QQQ and S&P 500 funds really hold, and what happens to your fund when a giant like Anthropic gets added.',
@@ -86,7 +86,7 @@ export const FREEBIES: Freebie[] = [
       'Why index funds are forced to buy a new giant',
       'A 2 minute way to check your own fund',
     ],
-    pdf: '/free/index.pdf',
+    pdf: '/free/index-fund.pdf',
     tagId: 27547913,
   },
 ]
