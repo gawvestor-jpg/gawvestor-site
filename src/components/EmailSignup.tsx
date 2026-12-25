@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { FREEBIES, type Freebie } from '../config/freebies'
+import { FEATURED_SLUG, freebieBySlug, type Freebie } from '../config/freebies'
 
 // Kit (kit.com) landing page "AI Chip Map". Posting here adds the subscriber to
 // Kit (double opt-in welcome email), tagged with the guide they asked for.
@@ -10,7 +10,7 @@ const KIT_ENDPOINT = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 type Props = {
-  /** One guide (its own page). Left out: the homepage box, which offers every guide. */
+  /** The guide this box sends. Left out: the featured one. */
   freebie?: Freebie
   /** The /newsletter page: leads with the weekly email; the guides come as a bonus. */
   newsletter?: boolean
@@ -22,7 +22,9 @@ export function EmailSignup({ freebie, newsletter }: Props) {
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [status, setStatus] = useState<Status>('idle')
-  const unlocked = freebie ? [freebie] : FREEBIES
+  // One guide per signup, so the Kit tag says what the person actually wanted.
+  const guide = freebie ?? freebieBySlug(FEATURED_SLUG)!
+  const unlocked = [guide]
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -63,44 +65,23 @@ export function EmailSignup({ freebie, newsletter }: Props) {
           </svg>
         </span>
         <div className="min-w-0">
-          {!newsletter && (
-            <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
-              {freebie ? 'Free cheat sheet' : 'Free guides'}
-            </p>
-          )}
+          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">
+            {newsletter ? 'Weekly email' : 'Free, one page'}
+          </p>
           <h2 id="map-heading" className="mt-1 text-[18px] font-bold leading-tight tracking-[-0.4px] text-white sm:text-[20px]">
-            {freebie
-              ? `Get the free ${freebie.short} + my 2-minute weekly email`
-              : newsletter
-                ? 'Get the weekly email'
-                : 'Get my free guides + a 2-minute weekly email'}
+            {newsletter ? 'Be on the list when it starts' : `Get the ${guide.short}`}
           </h2>
-          {freebie ? (
-            <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">Download it right after you sign up.</p>
-          ) : newsletter ? (
-            <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">
-              Get my free guides as soon as you sign up.
-            </p>
-          ) : (
-            <ul className="mt-2 space-y-1 text-[12.5px] leading-snug text-[#c9d4e6]">
-              {FREEBIES.map((f) => (
-                <li key={f.slug} className="flex gap-2">
-                  <span aria-hidden="true" className="text-[#a6c7fc]">✓</span>
-                  {f.short}
-                </li>
-              ))}
-              <li className="flex gap-2">
-                <span aria-hidden="true" className="text-[#a6c7fc]">✓</span>
-                What I'm watching, every Sunday, in 2 minutes
-              </li>
-            </ul>
-          )}
+          <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">
+            {newsletter
+              ? `You’ll get my ${guide.short} right away while you wait.`
+              : 'It opens right here as soon as you put your email in. You’ll also be on the list for my weekly email when it starts.'}
+          </p>
         </div>
       </div>
 
       {status === 'done' ? (
         <div role="status" className="mt-4 rounded-[12px] bg-white/[0.08] px-4 py-3">
-          <p className="text-[13.5px] font-semibold text-white">You're in. Here {unlocked.length > 1 ? 'they are' : 'it is'}:</p>
+          <p className="text-[13.5px] font-semibold text-white">You’re in, here it is:</p>
           <div className="mt-2.5 flex flex-col gap-2">
             {unlocked.map((f) => (
               <a
@@ -116,7 +97,19 @@ export function EmailSignup({ freebie, newsletter }: Props) {
               </a>
             ))}
           </div>
-          <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">Check your inbox too and tap the button to confirm, so the weekly email reaches you.</p>
+          <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">
+            If you get an email asking you to confirm, tap the button in it or my emails can’t reach you.
+          </p>
+          <a
+            href="https://www.instagram.com/gawvestor"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="instagram-after-signup"
+            className="mt-3 flex min-h-11 items-center justify-between rounded-[10px] border border-white/20 px-4 text-[13.5px] font-bold text-white hover:border-white/40"
+          >
+            Follow me on Instagram too
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       ) : (
         <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -148,11 +141,11 @@ export function EmailSignup({ freebie, newsletter }: Props) {
           />
           <button
             type="submit"
-            data-track={freebie ? `signup-${freebie.slug}` : 'email-signup'}
+            data-track={newsletter ? 'email-signup' : `signup-${guide.slug}`}
             disabled={status === 'sending'}
             className="min-h-12 shrink-0 rounded-[12px] bg-[#3396F1] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#4aa3f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] disabled:opacity-60"
           >
-            {status === 'sending' ? 'Sending…' : freebie ? 'Send it to me' : newsletter ? 'Subscribe free' : 'Get the free guides'}
+            {status === 'sending' ? 'Sending…' : newsletter ? 'Put me on the list' : 'Send it to me'}
           </button>
         </form>
       )}
@@ -166,15 +159,7 @@ export function EmailSignup({ freebie, newsletter }: Props) {
         </p>
       )}
       <p className="mt-2.5 text-[10.5px] text-[#95a8c2]">
-        Free. Unsubscribe anytime. Educational only, not financial advice.
-        {!freebie && !newsletter && (
-          <>
-            {' '}
-            <a href="/newsletter" data-track="newsletter-link" className="font-semibold text-[#a6c7fc] underline-offset-2 hover:underline">
-              Weekly email →
-            </a>
-          </>
-        )}
+        Free, and you can unsubscribe anytime. For education only, not financial advice.
       </p>
     </section>
   )

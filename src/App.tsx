@@ -8,6 +8,8 @@ import { NotFound } from './pages/NotFound'
 import { MediaKit } from './pages/MediaKit'
 import { Freebie } from './pages/Freebie'
 import { Newsletter } from './pages/Newsletter'
+import { Watch } from './pages/Watch'
+import { Keyword } from './pages/Keyword'
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="/media-kit" element={<MediaKit />} />
         <Route path="/newsletter" element={<Newsletter />} />
         <Route path="/free/:slug" element={<Freebie />} />
+        <Route path="/watch" element={<Watch />} />
+        <Route path="/:keyword" element={<Keyword />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

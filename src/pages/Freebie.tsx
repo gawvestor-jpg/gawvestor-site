@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmailSignup } from '../components/EmailSignup'
-import { FREEBIES, freebieBySlug } from '../config/freebies'
+import { FEATURED_SLUG, HOME_GUIDES, freebieBySlug } from '../config/freebies'
 import { NotFound } from './NotFound'
 import headshot from '../assets/headshot.jpg'
 
@@ -14,7 +14,9 @@ export function Freebie() {
   }, [freebie])
 
   if (!freebie) return <NotFound />
-  const others = FREEBIES.filter((f) => f.slug !== freebie.slug)
+  const others = [FEATURED_SLUG, ...HOME_GUIDES]
+    .filter((s) => s !== freebie.slug)
+    .map((s) => freebieBySlug(s)!)
 
   return (
     <div className="min-h-screen bg-[#0c1424] bg-[radial-gradient(at_50%_0%,#213752_0px,transparent_47%)] font-sans text-[#f4f6fc] antialiased">
@@ -24,7 +26,7 @@ export function Freebie() {
           Gawvestor<span className="-ml-2.5 text-[#a6c7fc]">.</span>
         </Link>
 
-        <p className="mt-8 text-[10.5px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">Free · one page</p>
+        <p className="mt-8 text-[10.5px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">Free, one page</p>
         <h1 className="mt-2 text-[34px] font-[750] leading-[1.05] tracking-[-1.4px] sm:text-[40px]">
           {freebie.title}
           <span className="text-[#a6c7fc]">.</span>

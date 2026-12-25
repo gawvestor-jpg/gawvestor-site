@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { FEATURED_SLUG, HOME_GUIDES, freebieBySlug } from '../config/freebies'
 import { EmailSignup } from '../components/EmailSignup'
 import mostWatchedThumb from '../assets/most-watched.jpg'
 import { BrandForm } from '../components/BrandForm'
@@ -13,7 +15,7 @@ import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
 const LINKS = [
   {
     title: 'Open a brokerage account',
-    subtitle: 'Compare $0-commission apps and their current sign-up offers',
+    subtitle: 'Compare apps with no commissions and what they’re offering new people',
     href: 'https://secure.money.com/pr/q43d3ae1ac80?s1=site-brokerage',
     track: 'brokerage',
     variant: 'light',
@@ -21,7 +23,7 @@ const LINKS = [
   },
   {
     title: 'Open an IRA',
-    subtitle: 'Compare IRAs with $0 to start, plus current transfer bonuses',
+    subtitle: 'Compare IRAs you can start with $0',
     href: 'https://secure.money.com/pr/j9e3f8df762c?s1=site-ira',
     track: 'ira',
     variant: 'dark',
@@ -66,14 +68,14 @@ export function Home() {
             Gawvestor<span className="text-[#a6c7fc]">.</span>
           </h1>
           <p className="mt-4 text-[17px] tracking-[-0.3px] text-[#e1e8f4] sm:text-[19px]">
-            Stocks, tech &amp; personal finance
+            Stocks and money, for people in their 20s
           </p>
           <p className="mt-2 text-[12.5px] text-[#95a8c2] lg:text-[13px]">
-            Join <span className="font-semibold text-white">{floorK(stats.total)}</span> people learning to invest with me
+            Join <span className="font-semibold text-white">{floorK(stats.total)}</span> people following along
           </p>
           <p className="mt-6 hidden max-w-[330px] text-[14.5px] leading-relaxed text-[#c9d4e6] lg:block">
-            Hey, I'm Brandon. I spent a year working in the chip industry, and now I break down stocks, tech and
-            money in plain English. Everything I use and recommend is on this page.
+            Hey, I'm Brandon. I'm 22, I have six figures invested, and I make videos about the stocks I'm watching and
+            what to do with your first real paychecks.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
@@ -115,14 +117,32 @@ export function Home() {
 
         <div className="min-w-0">
         <div className="mt-8 lg:mt-0">
-          <EmailSignup />
+          <EmailSignup freebie={freebieBySlug(FEATURED_SLUG)} />
         </div>
+
+        <section className="mt-9" aria-labelledby="guides-heading">
+          <h2 id="guides-heading" className="text-[20px] font-bold tracking-[-0.5px] text-white">
+            From the videos<span className="text-[#a6c7fc]">.</span>
+          </h2>
+          <p className="mt-1 text-[12.5px] text-[#95a8c2]">All free. Tap the one you came for.</p>
+          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+            <Link to="/watch" data-track="watch" className="rounded-[14px] border border-[#3396F1]/50 bg-[#3396F1]/15 px-4 py-3.5 transition-colors hover:border-[#a6c7fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] sm:col-span-2">
+              <span className="block text-[15px] font-bold leading-snug text-white">3 stocks I'm watching</span>
+              <span className="mt-0.5 block text-[12px] leading-snug text-[#c9d4e6]">The list and the dates. No email needed.</span>
+            </Link>
+            {HOME_GUIDES.map((slug) => freebieBySlug(slug)!).map((g) => (
+              <Link key={g.slug} to={`/free/${g.slug}`} data-track={`guide-${g.slug}`} className="flex items-center rounded-[14px] border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[14px] font-semibold leading-snug text-white transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]">
+                {g.title}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className="mt-9" aria-labelledby="links-heading">
           <h2 id="links-heading" className="text-[20px] font-bold tracking-[-0.5px] text-white">
-            Start investing in minutes<span className="text-[#a6c7fc]">.</span>
+            Ready to open an account?
           </h2>
-          <p className="mt-1 text-[12.5px] text-[#95a8c2]">Pick one and get set up today.</p>
+          <p className="mt-1 text-[12.5px] text-[#95a8c2]">These go to Money.com, and they pay me if you sign up. It doesn’t cost you anything extra.</p>
           <div className="mt-3.5 grid gap-3">
             {LINKS.map(({ subtitle, title, href, variant, Icon, track }, i) => {
               const isLight = variant === 'light'
@@ -253,17 +273,17 @@ export function Home() {
         <section id="about" className="mt-9 scroll-mt-6" aria-labelledby="about-heading">
           <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#a9c9f2]">About Brandon</p>
           <h2 id="about-heading" className="mt-2 text-[21px] font-bold leading-tight tracking-[-0.5px]">
-            Engineer by training. Investor because I love it<span className="text-[#a6c7fc]">.</span>
+            Engineer by training, investor because I love it<span className="text-[#a6c7fc]">.</span>
           </h2>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#c9d4e6]">
-            I'm Brandon Gaw. I study Industrial Engineering at Oregon State and graduate in March 2027. I spent a
-            year working in the semiconductor industry, so when I talk about chips, I've seen how they get made. I
-            started Gawvestor to explain stocks, tech and money the way I wish someone explained them to me, and
-            I've grown it to {floorK(stats.total)} followers.
+            I'm Brandon Gaw. I'm finishing my engineering degree, and I spent a year working in the semiconductor
+            industry. I also passed the SIE, which is the first exam people take to work in finance. I started
+            Gawvestor because nobody explained this stuff to me in normal words, and now{' '}
+            {floorK(stats.total)} of you follow along.
           </p>
           <ul className="mt-4 grid grid-cols-2 gap-2.5">
             {[
-              { k: "Oregon State '27", v: 'Industrial Engineering' },
+              { k: 'Engineering', v: 'Graduating March 2027' },
               { k: '1 year', v: 'in the semiconductor industry' },
               { k: 'SIE passed', v: 'Securities Industry Essentials' },
               { k: 'Reuters', v: `Quoted, ${PRESS.date}` },

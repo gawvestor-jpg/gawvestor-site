@@ -10,7 +10,7 @@ type Issue = {
 }
 
 // Add the public issue URL once the issue has been sent.
-const ISSUES: Issue[] = [{ date: '2026-12-06', title: 'First issue' }]
+const ISSUES: Issue[] = [{ date: '2026-12-06', title: 'The first issue is on the way' }]
 
 const issueDate = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
@@ -22,7 +22,7 @@ const issueDate = new Intl.DateTimeFormat('en-US', {
 export function Newsletter() {
   usePageMeta(
     'Weekly email',
-    'Every Sunday, get Brandon Gaw’s take on what’s moving markets and what he’s watching next. Free and about 2 minutes.',
+    'Brandon Gaw’s weekly email on what moved the market and what he’s watching next. Free, and about 2 minutes.',
   )
 
   return (
@@ -39,8 +39,8 @@ export function Newsletter() {
             What I’m watching this week<span className="text-[#a6c7fc]">.</span>
           </h1>
           <p className="mt-4 max-w-[470px] text-[15.5px] leading-relaxed text-[#c9d4e6]">
-            Hey, I’m Brandon. Every Sunday I break down what’s moving markets, the numbers behind it, and what I’m
-            keeping an eye on next. It’s free and takes about 2 minutes to read.
+            Hey, I’m Brandon. I’m starting a short weekly email on what moved the market, what I’m watching next, and
+            why. It’ll be free and take about 2 minutes to read.
           </p>
         </header>
 
@@ -54,9 +54,11 @@ export function Newsletter() {
             <ul className="mt-3 divide-y divide-white/10 border-t border-white/10">
               {ISSUES.map((issue) => (
                 <li key={issue.date} className="pt-3">
-                  <time dateTime={issue.date} className="block text-[12px] font-semibold text-[#a9c9f2]">
-                    {issueDate.format(new Date(issue.date))}
-                  </time>
+                  {issue.publishedUrl && (
+                    <time dateTime={issue.date} className="block text-[12px] font-semibold text-[#a9c9f2]">
+                      {issueDate.format(new Date(issue.date))}
+                    </time>
+                  )}
                   {issue.publishedUrl ? (
                     <a href={issue.publishedUrl} className="mt-1 inline-flex min-h-11 items-center font-semibold text-white underline decoration-[#a6c7fc] underline-offset-4 hover:text-[#a6c7fc]">
                       {issue.title}
@@ -64,7 +66,7 @@ export function Newsletter() {
                   ) : (
                     <>
                       <p className="mt-1 text-[16px] font-semibold text-white">{issue.title}</p>
-                      <p className="mt-1 text-[13px] leading-relaxed text-[#c9d4e6]">Read it here after it goes out.</p>
+                      <p className="mt-1 text-[13px] leading-relaxed text-[#c9d4e6]">It’ll show up here once I send it.</p>
                     </>
                   )}
                 </li>

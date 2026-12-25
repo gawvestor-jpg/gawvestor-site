@@ -13,9 +13,9 @@ export type Freebie = {
 export const FREEBIES: Freebie[] = [
   {
     slug: 'ai-chip-map',
-    title: 'The AI Chip Supply Chain Map',
-    short: 'AI Chip Supply Chain Map',
-    blurb: 'One page on who designs, builds and powers AI chips, from someone who spent a year in the chip industry.',
+    title: "The AI chip map",
+    short: "AI chip map",
+    blurb: "One page on who designs AI chips, who builds them and who powers them. I spent a year working in the industry, so this is how I keep track of it.",
     inside: [
       'The 6 layers every AI server needs',
       'Well known public companies in each layer',
@@ -26,9 +26,9 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: 'chip-selloff',
-    title: 'Chip selloff cheat sheet',
+    title: "The chip selloff in one page",
     short: 'Chip selloff cheat sheet',
-    blurb: 'Every number from my chip selloff video in one place, with where each one came from.',
+    blurb: "Every number from my December video, with where I got each one.",
     inside: [
       'The two month streak, and the last time it happened',
       'Why it fell, and what bounced',
@@ -39,9 +39,9 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: 'christmas-money',
-    title: 'Christmas money starter guide',
+    title: "What I’d do with Christmas money",
     short: 'Christmas money starter guide',
-    blurb: 'Got cash for Christmas? The few things I wish I understood before I started investing, in plain words.',
+    blurb: "Got some cash for Christmas? Here are the few things I wish I knew before I started investing.",
     inside: [
       'The Santa Claus rally and its record',
       'The 2026 Roth IRA limit and deadline',
@@ -52,9 +52,9 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: 'chip-etfs',
-    title: 'Chip ETFs cheat sheet',
+    title: "SMH vs SOXX",
     short: 'Chip ETFs cheat sheet',
-    blurb: 'SMH vs SOXX side by side, straight from the fund companies’ own pages.',
+    blurb: "Two chip funds next to each other, so you can see what you’d really own before you pick one.",
     inside: [
       'Holdings, fees and fund size',
       'How much Nvidia each one holds',
@@ -65,22 +65,22 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: '2027-buy-list',
-    title: 'My 2027 buy list',
+    title: "My 2027 buy list",
     short: '2027 buy list',
-    blurb: 'A one page worksheet to make your buy list now, while you are calm, so you are not guessing when the market turns red.',
+    blurb: "Write down what you’d buy and at what price now, while you’re calm. Then when the market’s red you already know what to do.",
     inside: [
-      'The 3 mistakes to avoid going into 2027',
-      'A fill in buy list for your own research',
-      'How to check what your fund really holds',
+      "The 3 mistakes I’d avoid going into 2027",
+      "A blank list for your own stocks and prices",
+      "How to see what your fund actually holds",
     ],
     pdf: '/free/2027-buy-list.pdf',
     tagId: 27547124,
   },
   {
     slug: 'index-fund',
-    title: "What's actually inside your index fund",
+    title: "What’s actually inside your index fund",
     short: 'Index fund breakdown',
-    blurb: 'What QQQ and S&P 500 funds really hold, and what happens to your fund when a giant like Anthropic gets added.',
+    blurb: "What QQQ and S&P 500 funds really hold, and what happens to yours when a company as big as Anthropic gets added.",
     inside: [
       'The top holdings in QQQ and SPY, with dates',
       'Why index funds are forced to buy a new giant',
@@ -91,9 +91,9 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: 'paycheck-sheet',
-    title: 'The 5 number paycheck sheet',
+    title: "The 5 numbers for your paycheck",
     short: 'Paycheck sheet',
-    blurb: 'Find your paycheck in the table and see what goes to bills, fun, savings, retirement and your 401k match.',
+    blurb: "Find your paycheck in the table and see how much goes to bills, fun, savings, retirement and your 401k match.",
     inside: [
       'All 5 numbers done for you at 5 paycheck sizes',
       'How to check your own 401k match',
@@ -169,9 +169,9 @@ export const FREEBIES: Freebie[] = [
   },
   {
     slug: 'start-over-list',
-    title: '3 apps, 3 accounts, 3 cards, 3 funds',
+    title: "3 apps, 3 accounts, 3 cards and 3 funds",
     short: 'Start over list',
-    blurb: 'If I had to start over with my money in 2027, this is the whole list and what each one is for.',
+    blurb: "If I had to start over with my money in 2027, this is the whole list and what I’d use each one for.",
     inside: [
       'All 12, with what each one costs',
       'What to watch out for on each card',
@@ -219,6 +219,53 @@ export const FREEBIES: Freebie[] = [
     pdf: '/free/nyc-vs-texas-80k.pdf',
     tagId: 27824500,
   },
+  {
+    slug: 'debt-payoff-plan',
+    title: 'My plan to pay off credit cards',
+    short: 'Debt payoff plan',
+    blurb: 'The same steps from the video on one page. List your cards, hit the highest rate first, and roll each payment into the next one.',
+    inside: [
+      'A table to list your own cards and put them in order',
+      'What rolling payments over looks like with 3 cards',
+      'How much faster a bigger payment gets you out',
+    ],
+    pdf: '/free/debt-payoff-plan.pdf',
+    tagId: 27829951,
+  },
+  {
+    slug: 'crashed-stocks-checklist',
+    title: 'What I check before I buy a stock that crashed',
+    short: 'Crashed stocks checklist',
+    blurb: 'A stock that’s down 60% isn’t automatically cheap. These are the questions I go through before I even think about buying it.',
+    inside: [
+      'How much it has to go up just to get back to even',
+      'A 6 question checklist',
+      'FICO, FIS and Intuit as examples',
+    ],
+    pdf: '/free/crashed-stocks-checklist.pdf',
+    tagId: 27547929,
+  },
 ]
+
+// What the homepage leads with. PLAN is the guide people have asked for most so far.
+export const FEATURED_SLUG = '2027-buy-list'
+
+// The homepage grid, in order. Everything else stays on its own page.
+export const HOME_GUIDES = ['start-over-list', 'paycheck-sheet', 'debt-payoff-plan', 'index-fund']
+
+// gawvestor.com/<keyword> opens the right page, so the word he says in a video
+// also works typed into a browser. Lower case.
+export const KEYWORDS: Record<string, string> = {
+  watch: '/watch', january: '/watch', february: '/watch',
+  plan: '/free/2027-buy-list', rally: '/free/2027-buy-list',
+  list: '/free/start-over-list', cards: '/free/start-over-list', apps: '/free/start-over-list',
+  accounts: '/free/start-over-list', roth: '/free/start-over-list',
+  debt: '/free/debt-payoff-plan', holiday: '/free/debt-payoff-plan', credit: '/free/debt-payoff-plan',
+  paycheck: '/free/paycheck-sheet', index: '/free/index-fund', cash: '/free/emergency-fund-math',
+  house: '/free/rent-vs-buy-numbers', next: '/free/2027-stock-dates', bigday: '/free/big-week-schedule',
+  networth: '/free/net-worth-by-age', age: '/free/net-worth-by-age', grocery: '/free/grocery-card-calculator',
+  nvidia: '/free/nvidia-side-by-side', city: '/free/nyc-vs-texas-80k', crash: '/free/crashed-stocks-checklist',
+  crashed: '/free/crashed-stocks-checklist', chips: '/free/chip-selloff', etf: '/free/ai-chip-map',
+}
 
 export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)

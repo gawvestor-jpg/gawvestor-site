@@ -86,7 +86,7 @@ export const LEGAL = {
   // attorney. It's reasonable boilerplate for an educational finance creator,
   // but get it reviewed once paid 1:1 calls and brand deals are running —
   // especially the FTC/SEC/FINRA-facing disclosure language.
-  lastUpdated: 'October 28, 2026',
+  lastUpdated: 'December 25, 2026',
   disclaimer: [
     'Brandon Gaw is a content creator and is not a registered investment advisor, broker-dealer, or financial planner.',
     'Content on this site and associated social media is for educational and entertainment purposes only and does not constitute financial, investment, tax, or legal advice.',
@@ -97,7 +97,7 @@ export const LEGAL = {
   privacy: [
     {
       heading: 'Information we collect',
-      body: 'When you fill out the contact form on this site, we collect the information you provide directly, such as your name, company, email address, and message content. We do not collect payment information, and we do not knowingly collect information from children under 13.',
+      body: 'When you fill out the contact form on this site, we collect the information you provide directly, such as your name, company, email address, and message content. If you ask for a free guide or the weekly email, we collect your email address, your first name if you give it, and which guide you asked for. That list is stored with Kit (kit.com), our email provider. We do not collect payment information, and we do not knowingly collect information from children under 13.',
     },
     {
       heading: 'Cookies',
@@ -109,7 +109,7 @@ export const LEGAL = {
     },
     {
       heading: 'How we use your information',
-      body: 'Information submitted through forms on this site is used solely to respond to your inquiry or evaluate media and partnership requests. We do not sell your personal information to third parties.',
+      body: 'Information submitted through forms on this site is used to respond to your inquiry, evaluate media and partnership requests, or send you the guide and emails you signed up for. You can unsubscribe from any email. We do not sell your personal information to third parties.',
     },
     {
       heading: 'Data requests & contact',
