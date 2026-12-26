@@ -75,6 +75,8 @@ export const FOOTER = {
   disclaimerNote:
     "Everything here is for education and entertainment. Some links on this page are affiliate links that earn me a commission at no extra cost to you.",
   links: [
+    { label: '3 paycheck months in 2027', href: '/3-paycheck-months-2027' },
+    { label: 'Best first credit card', href: '/best-first-credit-card' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms', href: '/terms' },
     { label: 'Disclaimer', href: '/disclaimer' },
