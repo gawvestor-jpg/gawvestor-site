@@ -95,7 +95,7 @@ export function EmailSignup({ freebie, newsletter, offer = true }: Props) {
             ))}
           </div>
           <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">
-            I just emailed you too. Tap the button in it so my next ones reach you, and check spam if you don’t see it.
+            Check your inbox too, I just sent you the guide there. If you don’t see it, check spam.
           </p>
           {offer && (
             <div className="mt-4">

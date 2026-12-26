@@ -100,7 +100,7 @@ const PAYS_WITH: Record<string, OfferId> = {
   'crashed-stocks-checklist': 'tradingview',
 }
 // The word from the video wins over the guide, since some guides answer several
-// words (LIST, CARDS, APPS, ACCOUNTS and ROTH all open the start over list).
+// words (LIST and START both open the start over list).
 // From the money map, Dec 26: CASH, DEBT, PAYCHECK savings; ROTH, TAX IRA;
 // PLAN, ETF brokerage; WATCH, APPS TradingView. SIE gets Achievable once he joins.
 const PAYS_WITH_WORD: Record<string, OfferId> = {
@@ -117,7 +117,8 @@ const PAYS_WITH_WORD: Record<string, OfferId> = {
   etf: 'brokerage',
   index: 'brokerage',
   list: 'brokerage',
-  accounts: 'brokerage',
+  accounts: 'savings',
+  start: 'brokerage',
   watch: 'tradingview',
   apps: 'tradingview',
   next: 'tradingview',
