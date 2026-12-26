@@ -90,14 +90,14 @@ export const FREEBIES: Freebie[] = [
     tagId: 27547913,
   },
   {
-    slug: 'paycheck-sheet',
+    slug: "paycheck-sheet",
     title: "The 5 numbers for your paycheck",
-    short: 'Paycheck sheet',
+    short: "Paycheck sheet",
     blurb: "Find your paycheck in the table and see how much goes to bills, fun, savings, retirement and your 401k match.",
     inside: [
-      'All 5 numbers done for you at 5 paycheck sizes',
-      'How to check your own 401k match',
-      'Blanks for your own paycheck',
+      "All 5 numbers done for you at 5 paycheck sizes",
+      "Your 3 check months in 2027",
+      "Blanks for your own paycheck",
     ],
     pdf: '/free/paycheck-sheet.pdf',
     tagId: 27824491,
@@ -349,6 +349,19 @@ export const FREEBIES: Freebie[] = [
     pdf: '/free/2027-tax-dates.pdf',
     tagId: 27892675,
   },
+  {
+    slug: "3-accounts",
+    title: "3 accounts I'd open in my 20s",
+    short: "3 accounts list",
+    blurb: "The three accounts from my video, the exact ones I'd look at, and what to check before you open them.",
+    inside: [
+      "3 savings accounts and what they paid in December",
+      "What to know before you open a Roth IRA",
+      "The order I'd do it in",
+    ],
+    pdf: '/free/3-accounts.pdf',
+    tagId: 27892676,
+  },
 ]
 
 export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)
@@ -365,7 +378,7 @@ export const KEYWORDS: Record<string, string> = {
   watch: '/watch', january: '/watch', february: '/watch',
   plan: '/free/2027-buy-list', rally: '/free/2027-buy-list',
   list: '/free/start-over-list', cards: '/free/top-3-credit-cards-2027', apps: '/free/money-apps-2027',
-  accounts: '/free/start-over-list', roth: '/free/roth-ira-starter-sheet',
+  accounts: '/free/3-accounts', roth: '/free/roth-ira-starter-sheet',
   tax: '/free/2027-tax-cheat-sheet', taxday: '/free/2027-tax-dates',
   debt: '/free/debt-payoff-plan', holiday: '/free/holiday-debt-math', credit: '/free/credit-score-checklist',
   paycheck: '/free/paycheck-sheet', index: '/free/index-fund', cash: '/free/emergency-fund-math',
