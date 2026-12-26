@@ -57,6 +57,12 @@ export function startVisit() {
 }
 
 export const rememberWord = (word: string) => write('gw-word', word)
+export const currentWord = () => read('gw-word')
+
+/** A guide opened straight from a DM link has no typed word, so it takes the guide's own word. */
+export function rememberGuideWord(word: string | undefined) {
+  if (word && !read('gw-word')) write('gw-word', word)
+}
 
 /** e.g. tt-debt-guide: from TikTok, typed DEBT, tapped the link on a guide page. */
 export function offerHref(offer: Offer | OfferId, spot: string): string {

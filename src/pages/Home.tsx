@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { HubPicker } from '../components/HubPicker'
 import { OfferCard } from '../components/OfferCard'
-import { ACCOUNTS, OFFERS } from '../config/hub'
+import { ACCOUNTS, MONEY_COM_GROUP } from '../config/hub'
 import mostWatchedThumb from '../assets/most-watched.jpg'
 import { BrandForm } from '../components/BrandForm'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -80,7 +80,7 @@ export function Home() {
           <h2 id="links-heading" className="text-[17px] font-bold tracking-[-0.4px] text-white">
             Ready to open an account?
           </h2>
-          <p className="mt-1 text-[12.5px] leading-snug text-[#c9d4e6]">{OFFERS.brokerage.pays}</p>
+          <p className="mt-1 text-[12.5px] leading-snug text-[#c9d4e6]">{MONEY_COM_GROUP}</p>
           <div className="mt-2.5 grid gap-2">
             {ACCOUNTS.map((id, i) => (
               <OfferCard key={id} id={id} spot="home" bright={i === 0} />

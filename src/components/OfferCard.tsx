@@ -27,9 +27,11 @@ type Props = {
   bright?: boolean
   /** Say who pays right under the card. Off where the section already says it. */
   showPays?: boolean
+  /** Counted as pay-<link>-<track>, e.g. the guide's slug, so the site's own counts say which guide earned. */
+  track?: string
 }
 
-export function OfferCard({ id, spot, bright = false, showPays = false }: Props) {
+export function OfferCard({ id, spot, bright = false, showPays = false, track }: Props) {
   const offer = OFFERS[id]
   const Icon = ICONS[id]
   if (!offer.href) return null
@@ -43,7 +45,7 @@ export function OfferCard({ id, spot, bright = false, showPays = false }: Props)
         href={offerHref(offer, spot)}
         onPointerDown={(e) => label(e.currentTarget)}
         onFocus={(e) => label(e.currentTarget)}
-        data-track={`pay-${id}-${spot}`}
+        data-track={`pay-${id}-${track ?? spot}`.slice(0, 44)}
         target="_blank"
         rel="noopener noreferrer sponsored"
         className={`group flex min-h-[68px] items-center gap-3.5 rounded-[16px] border px-3.5 py-3 transition-colors active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] ${

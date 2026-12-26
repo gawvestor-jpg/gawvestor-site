@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmailSignup } from '../components/EmailSignup'
-import { FEATURED_SLUG, HOME_GUIDES, freebieBySlug } from '../config/freebies'
+import { FEATURED_SLUG, HOME_GUIDES, KEYWORDS, freebieBySlug } from '../config/freebies'
 import { NotFound } from './NotFound'
 import { OfferCard } from '../components/OfferCard'
 import { offerForGuide } from '../config/hub'
+import { currentWord, rememberGuideWord } from '../services/source'
 import headshot from '../assets/headshot.jpg'
 
 export function Freebie() {
@@ -14,6 +15,9 @@ export function Freebie() {
   useEffect(() => {
     if (freebie) document.title = `${freebie.title} (free) | Gawvestor`
   }, [freebie])
+
+  // Label this guide's paying link with its own word (e.g. tt-debt-guide) when nobody typed one.
+  if (freebie) rememberGuideWord(Object.keys(KEYWORDS).find((w) => KEYWORDS[w] === `/free/${freebie.slug}`))
 
   if (!freebie) return <NotFound />
   const others = [FEATURED_SLUG, ...HOME_GUIDES]
@@ -52,7 +56,7 @@ export function Freebie() {
 
         <div className="mt-5">
           <p className="mb-2 text-[13px] font-semibold text-white">Goes with this one</p>
-          <OfferCard id={offerForGuide(freebie.slug).id} spot="guide" showPays />
+          <OfferCard id={offerForGuide(freebie.slug, currentWord()).id} spot="guide" track={freebie.slug} showPays />
         </div>
 
         <section className="mt-9 border-t border-white/10 pt-6" aria-labelledby="more-heading">

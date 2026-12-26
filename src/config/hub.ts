@@ -16,7 +16,9 @@ export type Offer = {
   labeled: boolean
 }
 
-const MONEY_COM = 'Money.com pays me if you sign up. It doesn’t cost you anything extra.'
+const MONEY_COM = 'This link pays me if you sign up. It doesn’t cost you anything extra.'
+/** Said once above a group of Money.com links. */
+export const MONEY_COM_GROUP = 'These links pay me if you sign up. They don’t cost you anything extra.'
 
 export const OFFERS: Record<OfferId, Offer> = {
   brokerage: {
@@ -48,7 +50,7 @@ export const OFFERS: Record<OfferId, Offer> = {
     title: 'TradingView',
     line: 'Charts for any stock. The free plan is plenty to start',
     href: 'https://www.tradingview.com/?aff_id=168754',
-    pays: 'TradingView pays me if you upgrade. The free plan costs nothing.',
+    pays: 'This link pays me if you upgrade. It doesn’t cost you anything extra, and the free plan is plenty.',
     labeled: false,
   },
   // Hidden until there's a link. Paste the ZenBusiness link from Money.com here
@@ -97,7 +99,35 @@ const PAYS_WITH: Record<string, OfferId> = {
   'nvidia-side-by-side': 'tradingview',
   'crashed-stocks-checklist': 'tradingview',
 }
-export const offerForGuide = (slug: string): Offer => OFFERS[PAYS_WITH[slug] ?? 'brokerage']
+// The word from the video wins over the guide, since some guides answer several
+// words (LIST, CARDS, APPS, ACCOUNTS and ROTH all open the start over list).
+// From the money map, Dec 26: CASH, DEBT, PAYCHECK savings; ROTH, TAX IRA;
+// PLAN, ETF brokerage; WATCH, APPS TradingView. SIE gets Achievable once he joins.
+const PAYS_WITH_WORD: Record<string, OfferId> = {
+  cash: 'savings',
+  debt: 'savings',
+  paycheck: 'savings',
+  holiday: 'savings',
+  credit: 'savings',
+  cards: 'savings',
+  roth: 'ira',
+  tax: 'ira',
+  taxday: 'ira',
+  plan: 'brokerage',
+  etf: 'brokerage',
+  index: 'brokerage',
+  list: 'brokerage',
+  accounts: 'brokerage',
+  watch: 'tradingview',
+  apps: 'tradingview',
+  next: 'tradingview',
+  nvidia: 'tradingview',
+  chips: 'tradingview',
+}
+export const offerForGuide = (slug: string, word?: string | null): Offer => {
+  const byWord = word && Object.hasOwn(PAYS_WITH_WORD, word) ? PAYS_WITH_WORD[word] : undefined
+  return OFFERS[byWord ?? PAYS_WITH[slug] ?? 'brokerage']
+}
 
 export type Need = {
   id: string
