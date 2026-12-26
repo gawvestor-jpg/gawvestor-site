@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/route-html.mjs",
+    "build": "tsc -b && vite build && node --experimental-strip-types scripts/route-html.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
