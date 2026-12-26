@@ -2,6 +2,8 @@
 const LABELS = {
   sie: 'SIE Exam Prep', brokerage: 'Brokerage (money.com)', ira: 'IRA (money.com)', discord: 'Discord',
   reuters: 'Reuters story', 'video-1': 'Top video #1', 'video-2': 'Top video #2', 'video-3': 'Top video #3',
+  'from-tt': 'Visits from TikTok', 'from-ig': 'Visits from Instagram', 'from-yt': 'Visits from YouTube',
+  'from-em': 'Visits from email', 'from-site': 'Other visits', 'word-missed': 'Typed a word that has no page',
   'videos-all': 'See all videos', tiktok: 'TikTok button', instagram: 'Instagram button', youtube: 'YouTube button',
   mediakit: 'Media kit', 'work-with-me': 'Work with me', email: 'Email (homepage)', 'mediakit-email': 'Email (media kit)',
 }

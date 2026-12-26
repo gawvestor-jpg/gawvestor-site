@@ -1,3 +1,4 @@
+import { OfferCard } from '../components/OfferCard'
 import { Link } from 'react-router-dom'
 import { EmailSignup } from '../components/EmailSignup'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -26,9 +27,13 @@ export function Watch() {
             </li>
           ))}
         </ol>
-        <div className="mt-8"><EmailSignup /></div>
+        <div className="mt-6">
+          <p className="mb-2 text-[13px] font-semibold text-white">To look at the charts yourself</p>
+          <OfferCard id="tradingview" spot="watch" showPays />
+        </div>
+        <div className="mt-6"><EmailSignup /></div>
         <p className="mt-8 text-[11.5px] leading-relaxed text-[#95a8c2]">
-          For education only. Not financial advice and not a recommendation to buy or sell anything. Companies can move their dates.
+          For education only, and not a recommendation to buy or sell anything. Companies can move their dates.
         </p>
       </main>
     </div>

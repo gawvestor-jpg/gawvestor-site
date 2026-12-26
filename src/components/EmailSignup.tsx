@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { FEATURED_SLUG, freebieBySlug, type Freebie } from '../config/freebies'
+import { offerForGuide } from '../config/hub'
+import { PREVIEW } from '../services/source'
+import { OfferCard } from './OfferCard'
 
 // Kit (kit.com) landing page "AI Chip Map". Posting here adds the subscriber to
 // Kit (double opt-in welcome email), tagged with the guide they asked for.
@@ -14,11 +17,17 @@ type Props = {
   freebie?: Freebie
   /** The /newsletter page: leads with the weekly email; the guides come as a bonus. */
   newsletter?: boolean
+  /** After signup, show the paying link that goes with the guide. Off where it's already on screen. */
+  offer?: boolean
 }
 
 const NEWSLETTER_PAGE_TAG = 26821379
 
-export function EmailSignup({ freebie, newsletter }: Props) {
+/** "Debt payoff plan" -> "debt payoff plan". Names keep their capital. */
+const midSentence = (s: string) =>
+  /^(AI|Christmas|Nvidia|New York|January|Roth)\b/.test(s) ? s : s[0].toLowerCase() + s.slice(1)
+
+export function EmailSignup({ freebie, newsletter, offer = true }: Props) {
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -29,6 +38,10 @@ export function EmailSignup({ freebie, newsletter }: Props) {
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setStatus('sending')
+    if (PREVIEW) {
+      setStatus('done')
+      return
+    }
     try {
       const res = await fetch(KIT_ENDPOINT, {
         method: 'POST',
@@ -69,12 +82,12 @@ export function EmailSignup({ freebie, newsletter }: Props) {
             {newsletter ? 'Weekly email' : 'Free, one page'}
           </p>
           <h2 id="map-heading" className="mt-1 text-[18px] font-bold leading-tight tracking-[-0.4px] text-white sm:text-[20px]">
-            {newsletter ? 'Be on the list when it starts' : `Get the ${guide.short}`}
+            {newsletter ? 'Be on the list when it starts' : `Get the ${midSentence(guide.short)}`}
           </h2>
           <p className="mt-1.5 text-[12.5px] leading-snug text-[#c9d4e6]">
             {newsletter
               ? `You’ll get my ${guide.short} right away while you wait.`
-              : 'It opens right here as soon as you put your email in. You’ll also be on the list for my weekly email when it starts.'}
+              : 'It opens right here as soon as you put your email in. You’ll be on my email list too.'}
           </p>
         </div>
       </div>
@@ -98,8 +111,14 @@ export function EmailSignup({ freebie, newsletter }: Props) {
             ))}
           </div>
           <p className="mt-2.5 text-[11.5px] text-[#c9d4e6]">
-            If you get an email asking you to confirm, tap the button in it or my emails can’t reach you.
+            I just emailed you too. Tap the button in it so my next ones reach you, and check spam if you don’t see it.
           </p>
+          {offer && (
+            <div className="mt-4">
+              <p className="mb-2 text-[13px] font-semibold text-white">What I’d do next</p>
+              <OfferCard id={offerForGuide(guide.slug).id} spot="after" showPays />
+            </div>
+          )}
           <a
             href="https://www.instagram.com/gawvestor"
             target="_blank"
@@ -159,7 +178,7 @@ export function EmailSignup({ freebie, newsletter }: Props) {
         </p>
       )}
       <p className="mt-2.5 text-[10.5px] text-[#95a8c2]">
-        Free, and you can unsubscribe anytime. For education only, not financial advice.
+        Free, and you can unsubscribe anytime. For education only.
       </p>
     </section>
   )

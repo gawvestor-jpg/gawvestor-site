@@ -247,10 +247,12 @@ export const FREEBIES: Freebie[] = [
   },
 ]
 
+export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)
+
 // What the homepage leads with. PLAN is the guide people have asked for most so far.
 export const FEATURED_SLUG = '2027-buy-list'
 
-// The homepage grid, in order. Everything else stays on its own page.
+// Shown under "More free guides" on each guide page, in order.
 export const HOME_GUIDES = ['start-over-list', 'paycheck-sheet', 'debt-payoff-plan', 'index-fund']
 
 // gawvestor.com/<keyword> opens the right page, so the word he says in a video
@@ -267,5 +269,3 @@ export const KEYWORDS: Record<string, string> = {
   nvidia: '/free/nvidia-side-by-side', city: '/free/nyc-vs-texas-80k', crash: '/free/crashed-stocks-checklist',
   crashed: '/free/crashed-stocks-checklist', chips: '/free/chip-selloff', etf: '/free/ai-chip-map',
 }
-
-export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)

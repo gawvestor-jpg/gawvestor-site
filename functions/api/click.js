@@ -1,11 +1,12 @@
 // POST /api/click?c=<id>  — counts a tap on a homepage link.
 // Stored in the STATS_KV namespace as clicks:<YYYY-MM-DD>:<id>. No cookies, no personal data.
 // Every guide: signup-<slug>, download-<slug>, guide-<slug>, keyword-<word>.
-const GUIDE = /^(signup|download|guide|keyword)-[a-z0-9-]{1,40}$/
+// The hub: from-<app> (one per visit), need-<id>, pay-<link>-<spot>.
+const GUIDE = /^(signup|download|guide|keyword|from|need|pay)-[a-z0-9-]{1,40}$/
 const ALLOWED = new Set([
   'sie', 'brokerage', 'ira', 'discord', 'reuters', 'video-1', 'video-2', 'video-3', 'videos-all',
   'email-signup', 'newsletter-header', 'newsletter-link', 'about-link', 'about-mediakit', 'linkedin', 'most-watched',
-  'instagram-after-signup', 'watch',
+  'instagram-after-signup', 'watch', 'word-missed',
   'tiktok', 'instagram', 'youtube', 'mediakit', 'work-with-me', 'email', 'mediakit-email',
 ])
 

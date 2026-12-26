@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { EmailSignup } from '../components/EmailSignup'
 import { FEATURED_SLUG, HOME_GUIDES, freebieBySlug } from '../config/freebies'
 import { NotFound } from './NotFound'
+import { OfferCard } from '../components/OfferCard'
+import { offerForGuide } from '../config/hub'
 import headshot from '../assets/headshot.jpg'
 
 export function Freebie() {
@@ -45,7 +47,12 @@ export function Freebie() {
         </ul>
 
         <div className="mt-7">
-          <EmailSignup freebie={freebie} />
+          <EmailSignup freebie={freebie} offer={false} />
+        </div>
+
+        <div className="mt-5">
+          <p className="mb-2 text-[13px] font-semibold text-white">Goes with this one</p>
+          <OfferCard id={offerForGuide(freebie.slug).id} spot="guide" showPays />
         </div>
 
         <section className="mt-9 border-t border-white/10 pt-6" aria-labelledby="more-heading">
@@ -65,7 +72,7 @@ export function Freebie() {
         </section>
 
         <p className="mt-8 text-[10.5px] leading-relaxed text-[#95a8c2]">
-          For education only. Not financial advice and not a recommendation to buy or sell any security. Some links on
+          For education only, and not a recommendation to buy or sell anything. Some links on
           gawvestor.com are affiliate links, so I may earn a commission.
         </p>
       </main>

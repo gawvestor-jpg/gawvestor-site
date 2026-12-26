@@ -73,11 +73,11 @@ export const FOOTER = {
   email: 'hello@gawvestor.com',
   copyrightName: 'Gawvestor',
   disclaimerNote:
-    "Content on this site is for educational and entertainment purposes only and isn't financial advice. Some links on this page are affiliate links that earn me a commission at no extra cost to you.",
+    "Everything here is for education and entertainment. Some links on this page are affiliate links that earn me a commission at no extra cost to you.",
   links: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms', href: '/terms' },
-    { label: 'Not Financial Advice', href: '/disclaimer' },
+    { label: 'Disclaimer', href: '/disclaimer' },
   ],
 } as const
 

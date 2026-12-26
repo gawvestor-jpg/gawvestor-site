@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { PREVIEW } from './services/source'
 import { ScrollToTop } from './components/ScrollToTop'
 import { Home } from './pages/Home'
 import { PrivacyPolicy } from './pages/PrivacyPolicy'
@@ -15,6 +16,11 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      {PREVIEW && (
+        <p className="bg-[#a6c7fc] px-4 py-1.5 text-center text-[12px] font-semibold text-[#0c1424]">
+          Preview. Signups don’t go anywhere and nothing is counted.
+        </p>
+      )}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

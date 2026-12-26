@@ -1,49 +1,16 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { FEATURED_SLUG, HOME_GUIDES, freebieBySlug } from '../config/freebies'
-import { EmailSignup } from '../components/EmailSignup'
+import { HubPicker } from '../components/HubPicker'
+import { OfferCard } from '../components/OfferCard'
+import { ACCOUNTS, OFFERS } from '../config/hub'
 import mostWatchedThumb from '../assets/most-watched.jpg'
 import { BrandForm } from '../components/BrandForm'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SOCIAL_LINKS, FOOTER } from '../config/content'
 import { PRESS, TOP_VIDEOS } from '../config/mediakit'
 import CHECKED from '../config/stats.json'
-import { ChartIcon, SproutIcon, ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
+import { ArrowUpRightIcon, SOCIAL_ICONS } from '../components/ui/icons'
 import headshot from '../assets/headshot.jpg'
 import { useStats, floorK, INSTAGRAM_ACTIVE } from '../hooks/useStats'
-
-const LINKS = [
-  {
-    title: 'Open a brokerage account',
-    subtitle: 'Compare apps with no commissions and what they’re offering new people',
-    href: 'https://secure.money.com/pr/q43d3ae1ac80?s1=site-brokerage',
-    track: 'brokerage',
-    variant: 'light',
-    Icon: ChartIcon,
-  },
-  {
-    title: 'Open an IRA',
-    subtitle: 'Compare IRAs you can start with $0',
-    href: 'https://secure.money.com/pr/j9e3f8df762c?s1=site-ira',
-    track: 'ira',
-    variant: 'dark',
-    Icon: SproutIcon,
-  },
-] as const
-
-const CARD_STYLES = {
-  light:
-    'border-[#d5e3ff] bg-[linear-gradient(120deg,#c7dbff,#e4eaff)] text-[#152542] shadow-[0_10px_30px_-12px_rgba(166,199,252,0.55)] hover:border-white hover:shadow-[0_14px_36px_-12px_rgba(166,199,252,0.75)]',
-  violet:
-    'border-[#4a4f8a] bg-[linear-gradient(120deg,#2d3166,#232b42)] text-[#f0f4fb] hover:border-[#7076c9]',
-  dark: 'border-[#35445d] bg-[linear-gradient(120deg,#1c2c45,#18253a)] text-[#f0f4fb] hover:border-[#5f7aa3]',
-} as const
-
-const BADGE_STYLES = {
-  light: 'bg-[#152542] text-[#c7dbff]',
-  violet: 'bg-[#5865f2] text-white',
-  dark: 'bg-[#2f6b4f] text-[#d6f5e3]',
-} as const
 
 const VIDEO_VIEWS = Object.values(CHECKED.videoViews as Record<string, number>)
 const BIG_VIDEOS = VIDEO_VIEWS.filter((v) => v >= 500_000).length
@@ -54,139 +21,86 @@ export function Home() {
   usePageMeta()
   const [formOpen, setFormOpen] = useState(false)
   const stats = useStats()
+  const socials = (
+    <div className="flex flex-wrap items-center gap-2">
+      {SOCIAL_LINKS.filter((link) => INSTAGRAM_ACTIVE || link.label !== 'Instagram').map((link) => {
+        const Icon = SOCIAL_ICONS[link.label]
+        return (
+          <a
+            key={link.label}
+            href={link.href}
+            data-track={link.label.toLowerCase()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[12.5px] sm:px-4 sm:text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+          >
+            {Icon && <Icon className="h-4 w-4" />}
+            {link.label}
+          </a>
+        )
+      })}
+    </div>
+  )
 
   return (
     <div className="min-h-screen bg-[#0c1424] bg-[radial-gradient(at_50%_0%,#213752_0px,transparent_47%)] font-sans text-[#f4f6fc] antialiased">
       <main className="mx-auto max-w-[680px] px-5 pb-10 pt-6 sm:px-[42px] lg:grid lg:max-w-[1120px] lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-14">
-        <p className="text-[9px] font-bold uppercase tracking-[1.5px] text-[#e7edf9] lg:hidden">Gawvestor</p>
-
-        <header className="mt-6 text-center lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:text-left">
-          <div className="mx-auto h-28 w-28 overflow-hidden lg:mx-0 lg:h-32 lg:w-32 rounded-full border-[3px] border-[#a9cbef] shadow-[0_0_0_6px_rgba(169,203,239,0.12)]">
-            <img src={headshot} alt="Gawvestor" className="h-full w-full object-cover" />
+        <header className="lg:sticky lg:top-14 lg:self-start">
+          <div className="flex items-center gap-3.5 lg:block">
+            <img
+              src={headshot}
+              alt=""
+              className="h-16 w-16 shrink-0 rounded-full border-2 border-[#a9cbef] object-cover lg:h-32 lg:w-32"
+            />
+            <div className="min-w-0">
+              <h1 className="text-[30px] font-[750] leading-none tracking-[-1.4px] lg:mt-5 lg:text-[64px] lg:tracking-[-3.2px]">
+                Gawvestor<span className="text-[#a6c7fc]">.</span>
+              </h1>
+              <p className="mt-1.5 text-[14px] leading-snug text-[#e1e8f4] lg:mt-4 lg:text-[19px]">
+                Stocks and money in your 20s
+              </p>
+              <p className="mt-0.5 text-[12.5px] text-[#95a8c2] lg:mt-2 lg:text-[13px]">
+                <span className="font-semibold text-white">{floorK(stats.total)}</span> people following along
+              </p>
+            </div>
           </div>
-          <h1 className="mt-5 text-[52px] font-[750] leading-none tracking-[-2.6px] sm:text-[70px] sm:tracking-[-3.5px] lg:text-[64px]">
-            Gawvestor<span className="text-[#a6c7fc]">.</span>
-          </h1>
-          <p className="mt-4 text-[17px] tracking-[-0.3px] text-[#e1e8f4] sm:text-[19px]">
-            Stocks and money, for people in their 20s
-          </p>
-          <p className="mt-2 text-[12.5px] text-[#95a8c2] lg:text-[13px]">
-            Join <span className="font-semibold text-white">{floorK(stats.total)}</span> people following along
-          </p>
           <p className="mt-6 hidden max-w-[330px] text-[14.5px] leading-relaxed text-[#c9d4e6] lg:block">
             Hey, I'm Brandon. I'm 22, I have six figures invested, and I make videos about the stocks I'm watching and
             what to do with your first real paychecks.
           </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
-            {SOCIAL_LINKS.filter((link) => INSTAGRAM_ACTIVE || link.label !== 'Instagram').map((link) => {
-              const Icon = SOCIAL_ICONS[link.label]
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  data-track={link.label.toLowerCase()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[12.5px] sm:px-4 sm:text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
-                >
-                  {Icon && <Icon className="h-4 w-4" />}
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
-            <a
-              href="/newsletter"
-              data-track="newsletter-header"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
-            >
-              Weekly email <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="#about"
-              data-track="about-link"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#a6c7fc] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
-            >
-              About Brandon <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <div className="mt-6 hidden lg:block">{socials}</div>
         </header>
 
         <div className="min-w-0">
-        <div className="mt-8 lg:mt-0">
-          <EmailSignup freebie={freebieBySlug(FEATURED_SLUG)} />
+        <div className="mt-6 lg:mt-0">
+          <HubPicker />
         </div>
 
-        <section className="mt-9" aria-labelledby="guides-heading">
-          <h2 id="guides-heading" className="text-[20px] font-bold tracking-[-0.5px] text-white">
-            From the videos<span className="text-[#a6c7fc]">.</span>
+        <section className="mt-7" aria-labelledby="links-heading">
+          <h2 id="links-heading" className="text-[17px] font-bold tracking-[-0.4px] text-white">
+            Ready to open an account?
           </h2>
-          <p className="mt-1 text-[12.5px] text-[#95a8c2]">All free. Tap the one you came for.</p>
-          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-            <Link to="/watch" data-track="watch" className="rounded-[14px] border border-[#3396F1]/50 bg-[#3396F1]/15 px-4 py-3.5 transition-colors hover:border-[#a6c7fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] sm:col-span-2">
-              <span className="block text-[15px] font-bold leading-snug text-white">3 stocks I'm watching</span>
-              <span className="mt-0.5 block text-[12px] leading-snug text-[#c9d4e6]">The list and the dates. No email needed.</span>
-            </Link>
-            {HOME_GUIDES.map((slug) => freebieBySlug(slug)!).map((g) => (
-              <Link key={g.slug} to={`/free/${g.slug}`} data-track={`guide-${g.slug}`} className="flex items-center rounded-[14px] border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[14px] font-semibold leading-snug text-white transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]">
-                {g.title}
-              </Link>
+          <p className="mt-1 text-[12.5px] leading-snug text-[#c9d4e6]">{OFFERS.brokerage.pays}</p>
+          <div className="mt-2.5 grid gap-2">
+            {ACCOUNTS.map((id, i) => (
+              <OfferCard key={id} id={id} spot="home" bright={i === 0} />
             ))}
           </div>
         </section>
 
-        <section className="mt-9" aria-labelledby="links-heading">
-          <h2 id="links-heading" className="text-[20px] font-bold tracking-[-0.5px] text-white">
-            Ready to open an account?
+        <section className="mt-7" aria-labelledby="tools-heading">
+          <h2 id="tools-heading" className="mb-2.5 text-[17px] font-bold tracking-[-0.4px] text-white">
+            Tools
           </h2>
-          <p className="mt-1 text-[12.5px] text-[#95a8c2]">These go to Money.com, and they pay me if you sign up. It doesn’t cost you anything extra.</p>
-          <div className="mt-3.5 grid gap-3">
-            {LINKS.map(({ subtitle, title, href, variant, Icon, track }, i) => {
-              const isLight = variant === 'light'
-              const isHero = i === 0
-              const muted = isLight ? 'text-[#3a506f]' : 'text-[#c9d4e6]'
-              return (
-                <a
-                  key={title}
-                  href={href}
-                  data-track={track}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className={`group relative flex items-center gap-4 ${isHero ? 'min-h-[92px] py-4' : 'min-h-[76px]'} overflow-hidden rounded-[20px] border px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] sm:px-5 ${CARD_STYLES[variant]}`}
-                >
-                  {isLight && <span aria-hidden="true" className="card-shine" />}
-                  <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${BADGE_STYLES[variant]}`}
-                  >
-                    <Icon className="h-[22px] w-[22px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    {isHero && (
-                      <span className="mb-1 inline-block rounded-full bg-[#152542] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#c7dbff]">
-                        Start here
-                      </span>
-                    )}
-                    <span className={`block font-[700] leading-tight tracking-[-0.5px] ${isHero ? 'text-[19px]' : 'text-[18px]'}`}>{title}</span>
-                    <span className={`mt-1 block text-[12.5px] leading-snug ${muted}`}>{subtitle}</span>
-                  </span>
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                      isLight ? 'bg-[#152542]/10' : 'bg-white/10'
-                    }`}
-                  >
-                    <ArrowUpRightIcon className="h-4 w-4" />
-                  </span>
-                </a>
-              )
-            })}
+          <div className="grid gap-2">
+            <OfferCard id="sheet" spot="home" showPays />
+            <OfferCard id="tradingview" spot="home" showPays />
+            <OfferCard id="llc" spot="home" showPays />
           </div>
           <a
             href="/sie/"
             data-track="sie"
-            className="group mt-4 flex min-h-12 items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.03] px-4 py-2.5 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            className="group mt-3 flex min-h-12 items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.03] px-4 py-2.5 transition-colors hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#a6c7fc]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -201,7 +115,9 @@ export function Home() {
           </a>
         </section>
 
-        <section className="mt-9" aria-labelledby="press-heading">
+        <div className="mt-7 lg:hidden">{socials}</div>
+
+        <section className="mt-7" aria-labelledby="press-heading">
           <a
             href={PRESS.href}
             data-track="reuters"

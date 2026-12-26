@@ -1,13 +1,16 @@
 import { useEffect } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { KEYWORDS } from '../config/freebies'
+import { pageForWord } from '../config/hub'
+import { count, rememberWord } from '../services/source'
 import { NotFound } from './NotFound'
 
 export function Keyword() {
   const word = (useParams().keyword ?? '').toLowerCase()
-  const to = Object.hasOwn(KEYWORDS, word) ? KEYWORDS[word] : undefined
+  const to = word === 'sie' ? undefined : pageForWord(word)
   useEffect(() => {
-    if (to) navigator.sendBeacon?.(`/api/click?c=keyword-${word}`)
+    if (!to) return
+    rememberWord(word)
+    count(`keyword-${word}`)
   }, [to, word])
   return to ? <Navigate to={to} replace /> : <NotFound />
 }
