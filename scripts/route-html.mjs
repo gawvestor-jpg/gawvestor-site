@@ -3,7 +3,13 @@
 // and treats the guides as copies of the home page. Cloudflare Pages serves
 // dist/free/x.html at /free/x, and React still takes over once it loads.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { FREEBIES } from '../src/config/freebies.ts'
+import ts from 'typescript'
+
+// Cloudflare's Node can't import a .ts file, so turn freebies.ts into plain JS first.
+const freebiesJs = ts.transpileModule(readFileSync('src/config/freebies.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
+}).outputText
+const { FREEBIES } = await import('data:text/javascript;base64,' + Buffer.from(freebiesJs).toString('base64'))
 
 const SITE = 'https://gawvestor.com'
 const home = readFileSync('dist/index.html', 'utf8')
