@@ -13,6 +13,7 @@ export function withPreview(res, { title, description, path }) {
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', set('content', description))
     .on('meta[property="og:title"], meta[name="twitter:title"]', set('content', title))
     .on('meta[property="og:url"]', set('content', ORIGIN + path))
+    .on('link[rel="canonical"]', { element: (el) => void el.remove() })
     .on('head', { element: (el) => void el.append(`<link rel="canonical" href="${ORIGIN}${path}">`, { html: true }) })
     .transform(res)
 }

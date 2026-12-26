@@ -19,7 +19,11 @@ function page(path, title, description, body = '') {
   let html = home
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(title)} | Gawvestor</title>`)
   html = swap(html, /<meta\s+name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`)
-  html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`)
+  // The home page's index.html has no canonical (the site audit took it out so
+  // other addresses don't claim to be the home page), so add one per page.
+  html = /<link rel="canonical"[^>]*>/.test(html)
+    ? html.replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${url}" />`)
+    : html.replace('</head>', () => `  <link rel="canonical" href="${url}" />\n  </head>`)
   html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`)
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}" />`)
   html = swap(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`)
