@@ -364,9 +364,10 @@ export const HOME_GUIDES = ['start-over-list', 'paycheck-sheet', 'debt-payoff-pl
 export const KEYWORDS: Record<string, string> = {
   watch: '/watch', january: '/watch', february: '/watch',
   plan: '/free/2027-buy-list', rally: '/free/2027-buy-list',
-  list: '/free/start-over-list', cards: '/free/start-over-list', apps: '/free/start-over-list',
-  accounts: '/free/start-over-list', roth: '/free/start-over-list',
-  debt: '/free/debt-payoff-plan', holiday: '/free/debt-payoff-plan', credit: '/free/debt-payoff-plan',
+  list: '/free/start-over-list', cards: '/free/top-3-credit-cards-2027', apps: '/free/money-apps-2027',
+  accounts: '/free/start-over-list', roth: '/free/roth-ira-starter-sheet',
+  tax: '/free/2027-tax-cheat-sheet', taxday: '/free/2027-tax-dates',
+  debt: '/free/debt-payoff-plan', holiday: '/free/holiday-debt-math', credit: '/free/credit-score-checklist',
   paycheck: '/free/paycheck-sheet', index: '/free/index-fund', cash: '/free/emergency-fund-math',
   house: '/free/rent-vs-buy-numbers', next: '/free/2027-stock-dates', bigday: '/free/big-week-schedule',
   networth: '/free/net-worth-by-age', age: '/free/net-worth-by-age', grocery: '/free/grocery-card-calculator',
