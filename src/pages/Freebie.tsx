@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmailSignup } from '../components/EmailSignup'
 import { FEATURED_SLUG, HOME_GUIDES, KEYWORDS, freebieBySlug } from '../config/freebies'
@@ -6,15 +5,18 @@ import { NotFound } from './NotFound'
 import { OfferCard } from '../components/OfferCard'
 import { offerForGuide } from '../config/hub'
 import { currentWord, rememberGuideWord } from '../services/source'
+import { usePageMeta } from '../hooks/usePageMeta'
 import headshot from '../assets/headshot.jpg'
 
 export function Freebie() {
   const { slug } = useParams()
   const freebie = freebieBySlug(slug)
 
-  useEffect(() => {
-    if (freebie) document.title = `${freebie.title} (free) | Gawvestor`
-  }, [freebie])
+  usePageMeta(
+    freebie ? `${freebie.title} (free)` : 'Page not found',
+    freebie?.blurb,
+    freebie ? `/free/${freebie.slug}` : null,
+  )
 
   // Label this guide's paying link with its own word (e.g. tt-debt-guide) when nobody typed one.
   if (freebie) rememberGuideWord(Object.keys(KEYWORDS).find((w) => KEYWORDS[w] === `/free/${freebie.slug}`))

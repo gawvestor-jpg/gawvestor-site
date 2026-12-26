@@ -164,7 +164,7 @@ export function BrandForm() {
         </button>
         <p aria-live="polite" className="text-sm">
           {status === 'success' && (
-            <span className="text-green-700">Thanks — I'll get back to you shortly.</span>
+            <span className="text-green-700">Thanks, I got it. I'll get back to you soon.</span>
           )}
           {status === 'error' && (
             <span className="text-red-600">

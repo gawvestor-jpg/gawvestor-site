@@ -3,7 +3,7 @@ import { LEGAL } from '../config/content'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export function PrivacyPolicy() {
-  usePageMeta('Privacy Policy', 'How Gawvestor collects, uses, and protects the information you share through this site.')
+  usePageMeta('Privacy Policy', 'How Gawvestor collects, uses, and protects the information you share through this site.', '/privacy-policy')
 
   return (
     <LegalLayout title="Privacy Policy">

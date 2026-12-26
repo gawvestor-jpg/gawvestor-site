@@ -37,27 +37,33 @@ export const VIDEO_STATS = [
   { value: `${Math.floor(best / 1000)}K+`, label: 'Views on best video' },
 ] as const
 
-// From TikTok Studio analytics, Aug 2026.
+// From TikTok Studio analytics. Update the numbers and the date together.
+export const AUDIENCE_AS_OF = 'Dec 2026'
 export const AUDIENCE = [
-  { value: '18–24', label: 'Largest age group (~45%)' },
-  { value: '~70%+', label: 'Male audience' },
-  { value: 'US', label: 'Core market, plus tech-hub search traffic' },
+  { value: '58%', label: 'Ages 18 to 34' },
+  { value: '77%', label: 'Male' },
+  { value: '48%', label: 'In the US' },
 ] as const
 
-// TikTok profile sorted by Popular; views from stats.json.
+// Views from stats.json. Sorted here, so the ranking stays right when a video passes another.
 export const TOP_VIDEOS = [
-  { title: 'Top 3 stocks to watch in August', views: viewsLabel(views['7668719382452833549']), category: 'Stock picks', href: 'https://www.tiktok.com/@gawvestor/video/7668719382452833549' },
-  { title: 'Top chip stocks to watch', views: viewsLabel(views['7651348275534040334']), category: 'Semiconductors', href: 'https://www.tiktok.com/@gawvestor/video/7651348275534040334' },
-  { title: '3 stocks while the market stays resilient', views: viewsLabel(views['7660538904814128397']), category: 'Markets', href: 'https://www.tiktok.com/@gawvestor/video/7660538904814128397' },
-  { title: 'Small caps for your watchlist', views: viewsLabel(views['7654358396480670989']), category: 'Stock picks', href: 'https://www.tiktok.com/@gawvestor/video/7654358396480670989' },
-  { title: 'Solid picks for tomorrow', views: viewsLabel(views['7673152300721917198']), category: 'Stock picks', href: 'https://www.tiktok.com/@gawvestor/video/7673152300721917198' },
-  { title: 'Top 3 credit cards', views: viewsLabel(views['7669807839304633614']), category: 'Personal finance', href: 'https://www.tiktok.com/@gawvestor/video/7669807839304633614' },
-] as const
+  { title: 'Top 3 stocks to watch in August', id: '7668719382452833549', category: 'Stocks', href: 'https://www.tiktok.com/@gawvestor/video/7668719382452833549' },
+  { title: 'Top chip stocks to watch', id: '7651348275534040334', category: 'Semiconductors', href: 'https://www.tiktok.com/@gawvestor/video/7651348275534040334' },
+  { title: '3 stocks while the market stays resilient', id: '7660538904814128397', category: 'Markets', href: 'https://www.tiktok.com/@gawvestor/video/7660538904814128397' },
+  { title: 'Small caps for your watchlist', id: '7654358396480670989', category: 'Stocks', href: 'https://www.tiktok.com/@gawvestor/video/7654358396480670989' },
+  { title: 'Solid picks for tomorrow', id: '7673152300721917198', category: 'Stocks', href: 'https://www.tiktok.com/@gawvestor/video/7673152300721917198' },
+  { title: 'Top 3 credit cards', id: '7669807839304633614', category: 'Personal finance', href: 'https://www.tiktok.com/@gawvestor/video/7669807839304633614' },
+]
+  .sort((a, b) => views[b.id] - views[a.id])
+  .map((v) => ({ ...v, views: viewsLabel(views[v.id]) }))
 
-export const PARTNERS = ['Coinbase', 'SoFi', 'Vanguard', 'Blossom', 'Freeport Markets'] as const
+// Only add a brand once it has paid you. Brands ask each other.
+export const PARTNERS = ['Coinbase'] as const
+// Programs whose links pay you. That isn't the same as a brand deal, so they get their own line.
+export const AFFILIATES = ['Money.com', 'TradingView'] as const
 
 export const OFFERINGS = [
-  { title: 'Integrated TikTok / Reel', body: 'Your product folded into a normal Gawvestor video, so it reads like content, not an ad.' },
+  { title: 'Integrated TikTok / Reel', body: 'Your product inside a normal Gawvestor video. It’s always marked as sponsored.' },
   { title: 'Dedicated video', body: 'A full walkthrough or screen-recorded demo of your app.' },
   { title: 'Link-in-bio placement', body: 'A card on gawvestor.com, where my traffic from TikTok and Instagram lands.' },
 ] as const

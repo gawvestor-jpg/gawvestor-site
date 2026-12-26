@@ -6,11 +6,6 @@ export type BrandInquiryData = {
   message: string
 }
 
-export type NewsletterData = {
-  firstName: string
-  email: string
-}
-
 export type LeadCaptureResult = { success: true } | { success: false; error: string }
 
 // Formspree form endpoint. This is a public form action URL (not a secret),
@@ -52,16 +47,5 @@ export function submitBrandInquiry(data: BrandInquiryData): Promise<LeadCaptureR
     message: data.message,
     _replyto: data.email,
     _subject: `BRAND - ${data.company || data.name} · ${data.partnershipType || 'Inquiry'}`,
-  })
-}
-
-// Newsletter signups share the same inbox, tagged with their own subject
-// prefix so they're easy to filter (and export to a real provider later).
-export function submitNewsletterSignup(data: NewsletterData): Promise<LeadCaptureResult> {
-  return post({
-    name: data.firstName,
-    email: data.email,
-    _replyto: data.email,
-    _subject: `NEWSLETTER - Signup from ${data.firstName || data.email}`,
   })
 }

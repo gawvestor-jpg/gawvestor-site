@@ -65,8 +65,8 @@ export const WORK_WITH = {
 } as const
 
 export const NEWSLETTER = {
-  heading: 'Stay in the loop',
-  subheading: 'Occasional market breakdowns by email. No spam, unsubscribe anytime.',
+  heading: 'Get my emails',
+  subheading: 'What I’m watching and new free guides. Unsubscribe anytime.',
 } as const
 
 export const FOOTER = {
@@ -86,7 +86,7 @@ export const LEGAL = {
   // attorney. It's reasonable boilerplate for an educational finance creator,
   // but get it reviewed once paid 1:1 calls and brand deals are running —
   // especially the FTC/SEC/FINRA-facing disclosure language.
-  lastUpdated: 'December 25, 2026',
+  lastUpdated: 'December 26, 2026',
   disclaimer: [
     'Brandon Gaw is a content creator and is not a registered investment advisor, broker-dealer, or financial planner.',
     'Content on this site and associated social media is for educational and entertainment purposes only and does not constitute financial, investment, tax, or legal advice.',
@@ -97,7 +97,7 @@ export const LEGAL = {
   privacy: [
     {
       heading: 'Information we collect',
-      body: 'When you fill out the contact form on this site, we collect the information you provide directly, such as your name, company, email address, and message content. If you ask for a free guide or the weekly email, we collect your email address, your first name if you give it, and which guide you asked for. That list is stored with Kit (kit.com), our email provider. We do not collect payment information, and we do not knowingly collect information from children under 13.',
+      body: 'When you fill out the contact form on this site, we collect the information you provide directly, such as your name, company, email address, and message content. If you ask for a free guide or the weekly email, we collect your email address, your first name if you give it, and which guide you asked for. That list is stored with Kit (kit.com), our email provider. Messages from the contact form reach us through Formspree (formspree.io). We do not collect payment information, and we do not knowingly collect information from children under 13.',
     },
     {
       heading: 'Cookies',
@@ -105,7 +105,7 @@ export const LEGAL = {
     },
     {
       heading: 'Analytics',
-      body: 'We use Cloudflare Web Analytics, which counts page visits without cookies or cross-site tracking. We also keep an anonymous tally of which links on this site get tapped (for example, how many times a link card was opened). These counts are not tied to you, your IP address, or any identifier.',
+      body: 'We use Cloudflare Web Analytics, which counts page visits without cookies or cross-site tracking. We also keep an anonymous tally of which links on this site get tapped (for example, how many times a link card was opened). These counts are not tied to you, your IP address, or any identifier. Links to Money.com carry a short label, such as which app you came from and which page the link was on, so we can see which pages earn. The label does not identify you.',
     },
     {
       heading: 'How we use your information',

@@ -154,7 +154,8 @@ export const guideForNeed = (need: Need): Freebie | undefined =>
 /** The words he says in videos, shown as shortcuts under the box. */
 export const TOP_WORDS = ['plan', 'watch', 'debt', 'list', 'paycheck']
 
-// Words whose own guide isn't on the site yet. The day it goes up, the word opens it.
+// Words that open a guide with a different name. If the guide isn't on the site yet,
+// the word starts opening it the day it goes up.
 const OWN_GUIDE: Record<string, string> = {
   holiday: 'holiday-debt-math',
   tax: '2027-tax-cheat-sheet',
@@ -163,6 +164,8 @@ const OWN_GUIDE: Record<string, string> = {
   roth: 'roth-ira-starter-sheet',
   cards: 'top-3-credit-cards-2027',
   apps: 'money-apps-2027',
+  santa: 'christmas-money',
+  start: 'start-over-list',
 }
 
 /** The page a word from a video opens, or undefined if there isn't one. */

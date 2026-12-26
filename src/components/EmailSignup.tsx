@@ -1,14 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { FEATURED_SLUG, freebieBySlug, type Freebie } from '../config/freebies'
 import { offerForGuide } from '../config/hub'
+import { NEWSLETTER_TAG, subscribe } from '../services/kit'
 import { PREVIEW } from '../services/source'
 import { OfferCard } from './OfferCard'
-
-// Kit (kit.com) landing page "AI Chip Map". Posting here adds the subscriber to
-// Kit (double opt-in welcome email), tagged with the guide they asked for.
-// Public form id, not a secret. Hosted version: https://gawvestor.kit.com/2e0d95451f
-const KIT_FORM_ID = '10272700'
-const KIT_ENDPOINT = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
@@ -20,8 +15,6 @@ type Props = {
   /** After signup, show the paying link that goes with the guide. Off where it's already on screen. */
   offer?: boolean
 }
-
-const NEWSLETTER_PAGE_TAG = 26821379
 
 /** "Debt payoff plan" -> "debt payoff plan". Names keep their capital. */
 const midSentence = (s: string) =>
@@ -43,16 +36,7 @@ export function EmailSignup({ freebie, newsletter, offer = true }: Props) {
       return
     }
     try {
-      const res = await fetch(KIT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          email_address: email.trim(),
-          first_name: firstName.trim() || undefined,
-          tags: [...unlocked.map((f) => f.tagId), ...(newsletter ? [NEWSLETTER_PAGE_TAG] : [])],
-        }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
+      await subscribe(email, [...unlocked.map((f) => f.tagId), ...(newsletter ? [NEWSLETTER_TAG] : [])], firstName)
       setStatus('done')
       setEmail('')
       setFirstName('')
@@ -103,7 +87,7 @@ export function EmailSignup({ freebie, newsletter, offer = true }: Props) {
                 target="_blank"
                 rel="noopener"
                 data-track={`download-${f.slug}`}
-                className="flex min-h-11 items-center justify-between rounded-[10px] bg-[#3396F1] px-4 text-[13.5px] font-bold text-white hover:bg-[#4aa3f5]"
+                className="flex min-h-11 items-center justify-between rounded-[10px] bg-[#1b74d8] px-4 text-[13.5px] font-bold text-white hover:bg-[#1a6fd0]"
               >
                 {f.short}
                 <span aria-hidden="true">↓</span>
@@ -162,7 +146,7 @@ export function EmailSignup({ freebie, newsletter, offer = true }: Props) {
             type="submit"
             data-track={newsletter ? 'email-signup' : `signup-${guide.slug}`}
             disabled={status === 'sending'}
-            className="min-h-12 shrink-0 rounded-[12px] bg-[#3396F1] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#4aa3f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] disabled:opacity-60"
+            className="min-h-12 shrink-0 rounded-[12px] bg-[#1b74d8] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#1a6fd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc] disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : newsletter ? 'Put me on the list' : 'Send it to me'}
           </button>

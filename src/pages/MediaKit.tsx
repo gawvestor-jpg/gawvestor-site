@@ -5,6 +5,8 @@ import {
   PLATFORMS,
   VIDEO_STATS,
   AUDIENCE,
+  AUDIENCE_AS_OF,
+  AFFILIATES,
   TOP_VIDEOS,
   PARTNERS,
   OFFERINGS,
@@ -18,9 +20,9 @@ const h2 = 'mt-1.5 text-[22px] font-bold tracking-[-0.6px] text-white'
 const card = 'rounded-[18px] border border-white/10 bg-white/[0.04]'
 
 export function MediaKit() {
-  usePageMeta('Media Kit', 'Gawvestor media kit: audience, top videos, press, and partnership options.')
+  usePageMeta('Media Kit', 'Gawvestor media kit: audience, top videos, press, and partnership options.', '/mediakit')
   const stats = useStats()
-  const asOf = new Date(stats.asOf + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+  const asOf = new Date(stats.asOf + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   const headline = [
     { value: floorK(stats.total), label: 'Followers across platforms' },
     ...VIDEO_STATS,
@@ -78,7 +80,7 @@ export function MediaKit() {
 
         {/* Headline stats */}
         <section className="mt-9" aria-labelledby="stats-heading">
-          <p className={eyebrow}>By the numbers · Live, {asOf}</p>
+          <p className={eyebrow}>By the numbers · Checked {asOf}</p>
           <h2 id="stats-heading" className={h2}>Reach</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {headline.map((s) => (
@@ -159,12 +161,12 @@ export function MediaKit() {
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[10.5px] text-[#95a8c2]">Young, mostly male, early-career investors. Source: TikTok Studio.</p>
+          <p className="mt-2 text-[10.5px] text-[#95a8c2]">Source: TikTok Studio, {AUDIENCE_AS_OF}.</p>
         </section>
 
         {/* Partners */}
         <section className="mt-10" aria-labelledby="partners-heading">
-          <p className={eyebrow}>Brand partners</p>
+          <p className={eyebrow}>Paid partners</p>
           <h2 id="partners-heading" className={h2}>Worked with</h2>
           <div className="mt-4 flex flex-wrap gap-2.5">
             {PARTNERS.map((p) => (
@@ -173,6 +175,9 @@ export function MediaKit() {
               </span>
             ))}
           </div>
+          <p className="mt-3 text-[12px] leading-snug text-[#c9d4e6]">
+            I also have affiliate links with {AFFILIATES.join(' and ')}. They pay me when someone signs up.
+          </p>
         </section>
 
         {/* Offerings */}
@@ -204,8 +209,7 @@ export function MediaKit() {
         </section>
 
         <p className="mt-6 text-center text-[9.5px] leading-relaxed text-[#95a8c2]">
-          Follower counts update automatically from public profiles. Video views as of Oct 2026. All content is educational and not financial advice.
-          Sponsored content is always disclosed.
+          Followers and views read off my public profiles on {asOf}. Sponsored videos always say so.
         </p>
       </main>
     </div>

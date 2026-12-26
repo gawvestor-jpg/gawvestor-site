@@ -3,7 +3,7 @@ import { LEGAL } from '../config/content'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export function Terms() {
-  usePageMeta('Terms of Service', 'The terms that govern your use of the Gawvestor website.')
+  usePageMeta('Terms of Service', 'The terms that govern your use of the Gawvestor website.', '/terms')
 
   return (
     <LegalLayout title="Terms of Service">

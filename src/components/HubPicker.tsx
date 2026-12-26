@@ -60,7 +60,7 @@ export function HubPicker() {
           />
           <button
             type="submit"
-            className="min-h-12 shrink-0 rounded-[12px] bg-[#3396F1] px-5 text-[14px] font-bold text-white hover:bg-[#4aa3f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
+            className="min-h-12 shrink-0 rounded-[12px] bg-[#1b74d8] px-5 text-[14px] font-bold text-white hover:bg-[#1a6fd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a6c7fc]"
           >
             Open it
           </button>

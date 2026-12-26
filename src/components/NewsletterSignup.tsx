@@ -1,23 +1,22 @@
 import { useState, type FormEvent } from 'react'
-import { submitNewsletterSignup } from '../services/leadCapture'
+import { NEWSLETTER_TAG, subscribe } from '../services/kit'
+import { PREVIEW } from '../services/source'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 export function NewsletterSignup() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
-  const [errorMessage, setErrorMessage] = useState('')
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setStatus('submitting')
-    const result = await submitNewsletterSignup({ firstName: '', email })
-    if (result.success) {
+    try {
+      if (!PREVIEW) await subscribe(email, [NEWSLETTER_TAG])
       setStatus('success')
       setEmail('')
-    } else {
+    } catch {
       setStatus('error')
-      setErrorMessage(result.error)
     }
   }
 
@@ -47,11 +46,11 @@ export function NewsletterSignup() {
       </div>
       <p aria-live="polite" className="mt-2 text-sm">
         {status === 'success' && (
-          <span className="text-green-800">You're in.</span>
+          <span className="text-green-800">You’re in. Check your email, and look in spam if it isn’t there.</span>
         )}
         {status === 'error' && (
           <span className="text-red-600">
-            {errorMessage || 'Something went wrong. Please try again.'}
+            That didn’t go through. Try again?
           </span>
         )}
       </p>

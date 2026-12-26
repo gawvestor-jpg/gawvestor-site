@@ -7,7 +7,7 @@ import headshot from '../assets/headshot.jpg'
 
 // The page behind WATCH. The list is open, no email needed: it's what the video promised.
 export function Watch() {
-  usePageMeta(WATCHLIST.title, 'The three stocks from the latest Gawvestor video, with the dates to put in your calendar.')
+  usePageMeta(WATCHLIST.title, 'The three stocks from the latest Gawvestor video, with the dates to put in your calendar.', '/watch')
   return (
     <div className="min-h-screen bg-[#0c1424] bg-[radial-gradient(at_50%_0%,#213752_0px,transparent_47%)] font-sans text-[#f4f6fc] antialiased">
       <main className="mx-auto max-w-[560px] px-5 pb-12 pt-8">

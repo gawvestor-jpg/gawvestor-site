@@ -18,7 +18,7 @@ const TOP = TOP_VIDEOS[0]
 const LINKEDIN = 'https://www.linkedin.com/in/brandongaw'
 
 export function Home() {
-  usePageMeta()
+  usePageMeta(undefined, undefined, '/')
   const [formOpen, setFormOpen] = useState(false)
   const stats = useStats()
   const socials = (

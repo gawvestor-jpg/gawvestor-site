@@ -3,7 +3,7 @@ import { LEGAL } from '../config/content'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export function Disclaimer() {
-  usePageMeta('Disclaimer', 'Gawvestor content is educational and entertainment only — not financial, investment, tax, or legal advice.')
+  usePageMeta('Disclaimer', 'Who runs Gawvestor, how the site makes money, and what the content is for.', '/disclaimer')
 
   return (
     <LegalLayout title="Disclaimer">
