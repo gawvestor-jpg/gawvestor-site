@@ -58,7 +58,7 @@ export const TOP_VIDEOS = [
   .map((v) => ({ ...v, views: viewsLabel(views[v.id]) }))
 
 // Only add a brand once it has paid you. Brands ask each other.
-export const PARTNERS = ['Coinbase', 'TROO'] as const
+export const PARTNERS = ['Coinbase'] as const
 // Programs whose links pay you. That isn't the same as a brand deal, so they get their own line.
 export const AFFILIATES = ['Money.com', 'TradingView'] as const
 
