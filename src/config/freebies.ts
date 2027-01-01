@@ -362,6 +362,19 @@ export const FREEBIES: Freebie[] = [
     pdf: '/free/3-accounts.pdf',
     tagId: 27892676,
   },
+  {
+    slug: "dogs-of-the-dow-2027",
+    title: "The 2027 Dogs of the Dow",
+    short: "2027 Dogs of the Dow",
+    blurb: "The 10 most hated stocks in the Dow for 2027, set at the December 31 close, and how last year's list did against the Dow.",
+    inside: [
+      "All 10 with their December 31 dividend yields",
+      "How the strategy works in 3 lines",
+      "How the 2026 Dogs did against the Dow",
+    ],
+    pdf: '/free/dogs-of-the-dow-2027.pdf',
+    tagId: 28130700,
+  },
 ]
 
 export const freebieBySlug = (slug?: string) => FREEBIES.find((f) => f.slug === slug)
@@ -386,4 +399,5 @@ export const KEYWORDS: Record<string, string> = {
   networth: '/free/net-worth-by-age', age: '/free/net-worth-by-age', grocery: '/free/grocery-card-calculator',
   nvidia: '/free/nvidia-side-by-side', city: '/free/nyc-vs-texas-80k', crash: '/free/crashed-stocks-checklist',
   crashed: '/free/crashed-stocks-checklist', chips: '/free/chip-selloff', etf: '/free/ai-chip-map',
+  dogs: '/free/dogs-of-the-dow-2027', dow: '/free/dogs-of-the-dow-2027',
 }
